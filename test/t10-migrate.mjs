@@ -1,5 +1,5 @@
 /**
- * T10.1/T10.4 — schema v5 backfill + operator audit script.
+ * T10.1/T10.4 — schema v6 backfill + operator audit script.
  *
  * The 503 migrated dsh-stack rows must be forced to quality C / usage reference
  * and stay indexed (searchable), never deleted. A second run is a no-op.
@@ -71,7 +71,7 @@ export const suites = {
       t.eq(isImportedIndexRow({ subject: 'notes:1', source_ref: 'f:import-stack.md#L9' }), true, 'import-stack ref')
       t.eq(isImportedIndexRow({ subject: 'notes:1', source_ref: 'f:notes.md#L3' }), false, 'real note not index')
       t.eq(isImportedIndexRow({ subject: undefined, source_ref: undefined }), false, 'missing fields')
-      t.eq(SCHEMA_VERSION, 5, 'schema v5')
+      t.eq(SCHEMA_VERSION, 6, 'schema v6')
     })
 
     await t.test('backfillQuality: force 503 index rows C/reference, keep notes A', () => {
@@ -143,7 +143,7 @@ export const suites = {
       t.eq(real.status, 0, real.stderr)
       const report = JSON.parse(real.stdout)
       t.eq(report.dry_run, false, 'real run flag')
-      t.eq(report.user_version, 5, 'schema v5')
+      t.eq(report.user_version, 6, 'schema v6')
       t.eq(report.stack_rows, COUNT, '503 stack rows still present')
       t.eq(report.stack_non_c, 0, 'none remain non-C')
       t.eq(report.forcedIndex, COUNT, 'forced 503')

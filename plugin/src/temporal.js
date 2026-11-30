@@ -15,7 +15,7 @@
 import { segmentText, sha256 } from './text.js'
 import { trustOf } from './protocol.js'
 import { normalizeOrigin, originForSourceKind } from './origin.js'
-import { classifyQuality, normalizeQuality, normalizeUsage, usageForTier } from './quality.js'
+import { evaluateFact, normalizeQuality, normalizeUsage, usageForTier } from './quality.js'
 import { normalizeRole, roleForSourceKind } from './role.js'
 import { indexFact } from './index.js'
 import {
@@ -27,9 +27,9 @@ import {
 
 const INSERT_FACT = `INSERT INTO fact(
   id, subject, predicate, object, polarity, confidence, source_kind, source_ref, origin,
-  quality, usage, role,
+  quality, quality_score, provenance, usage, role,
   seg, domain, trust, quarantine, valid_from, valid_to, recorded_at, superseded_by, status, hash
-) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
 
 function clamp(value, min, max) {
   return Math.min(max, Math.max(min, value))
@@ -56,12 +56,19 @@ function normalizeDraft(draft, now) {
   const explicitQuality = draft.quality === undefined || draft.quality === null
     ? undefined
     : normalizeQuality(draft.quality)
-  const classified = classifyQuality(object, {
+  const origin = normalizeOrigin(draft.origin, originForSourceKind(sourceKind))
+  const confidence = round3(clamp(Number(draft.confidence ?? 0.5), 0, 0.95))
+  const profile = evaluateFact(object, {
+    subject,
     source_kind: sourceKind,
     source_ref: sourceRef,
+    origin,
+    confidence,
     valid_from: validFrom,
   })
-  const quality = explicitQuality ?? classified.tier
+  const quality = explicitQuality ?? profile.tier
+  const qScore = quality === 'A' ? Math.max(profile.score, 0.9) : quality === 'B' ? Math.max(profile.score, 0.65) : profile.score
+  const provenance = draft.provenance ?? profile.provenance
   const usage = draft.usage === undefined || draft.usage === null
     ? usageForTier(quality)
     : normalizeUsage(draft.usage)
@@ -71,13 +78,15 @@ function normalizeDraft(draft, now) {
     predicate,
     object,
     polarity: Number(draft.polarity ?? 1) === 0 ? 0 : 1,
-    confidence: round3(clamp(Number(draft.confidence ?? 0.5), 0, 0.95)),
+    confidence,
     source_kind: sourceKind,
     source_ref: sourceRef,
     // T9.1: `doc` facts are authored by construction; everything else observed
     // unless the caller says otherwise (`/flywheel note` passes 'authored').
-    origin: normalizeOrigin(draft.origin, originForSourceKind(sourceKind)),
+    origin,
     quality,
+    quality_score: Math.round(qScore * 1000) / 1000,
+    provenance,
     usage,
     role: normalizeRole(draft.role ?? roleForSourceKind(sourceKind)),
     valid_from: validFrom,
@@ -100,6 +109,8 @@ function insertFact(db, draft, { now, status }) {
     draft.source_ref,
     draft.origin,
     draft.quality,
+    draft.quality_score,
+    draft.provenance,
     draft.usage,
     draft.role,
     seg,

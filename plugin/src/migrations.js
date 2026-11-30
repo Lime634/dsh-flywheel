@@ -16,7 +16,7 @@ import { readFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { FlywheelError } from './errors.js'
-import { classifyQuality, usageForTier } from './quality.js'
+import { classifyQuality, evaluateFact, usageForTier } from './quality.js'
 import { normalizeRole, roleForSourceKind } from './role.js'
 
 const here = dirname(fileURLToPath(import.meta.url))
@@ -26,7 +26,7 @@ export function schemaSql() {
   return readFileSync(SCHEMA_SQL_PATH, 'utf8')
 }
 
-export const SCHEMA_VERSION = 5
+export const SCHEMA_VERSION = 6
 
 function hasColumn(db, table, column) {
   const rows = db.all(`PRAGMA table_info(${table})`)
@@ -167,6 +167,38 @@ export const migrations = [
       // The 503 imported index titles are C/reference; other legacy rows get the
       // deterministic tier for their text (doc paragraphs → B, observed → B/C).
       backfillQuality(db, { dryRun: false })
+    },
+  },
+  {
+    version: 6,
+    name: 'fact-quality-provenance-score',
+    up(db) {
+      if (!hasColumn(db, 'fact', 'quality_score')) {
+        db.exec('ALTER TABLE fact ADD COLUMN quality_score REAL NOT NULL DEFAULT 0.5')
+      }
+      if (!hasColumn(db, 'fact', 'provenance')) {
+        db.exec("ALTER TABLE fact ADD COLUMN provenance TEXT NOT NULL DEFAULT 'observed'")
+      }
+      db.exec('CREATE INDEX IF NOT EXISTS fact_provenance ON fact(provenance, quality_score, status)')
+      const rows = db.all(
+        'SELECT id, subject, predicate, object, source_kind, source_ref, origin, confidence, quality FROM fact ORDER BY id',
+      )
+      for (const row of rows) {
+        const importedIndex = isImportedIndexRow(row)
+        const profile = importedIndex
+          ? { tier: 'C', score: 0.2, provenance: 'reference' }
+          : evaluateFact(row.object, {
+            subject: row.subject,
+            source_kind: row.source_kind,
+            source_ref: row.source_ref,
+            origin: row.origin,
+            confidence: Number(row.confidence ?? 0.8),
+          })
+        db.run(
+          'UPDATE fact SET quality = ?, quality_score = ?, provenance = ?, usage = ? WHERE id = ?',
+          profile.tier, Math.round(Number(profile.score) * 1000) / 1000, profile.provenance, usageForTier(profile.tier), row.id,
+        )
+      }
     },
   },
 ]

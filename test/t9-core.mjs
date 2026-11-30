@@ -43,10 +43,10 @@ export const suites = {
       t.eq(normalizeOrigin('bogus', 'authored'), 'authored', 'explicit fallback honoured')
     })
 
-    await t.test('fresh database is schema v5 with origin/quality/usage/role', async () => {
+    await t.test('fresh database is schema v6 with origin/quality/usage/role', async () => {
       const { db } = t.db('fresh-v5')
       t.eq(db.userVersion(), SCHEMA_VERSION, `user_version = ${SCHEMA_VERSION}`)
-      t.eq(SCHEMA_VERSION, 5, 'v5 is the T10 three-use migration')
+      t.eq(SCHEMA_VERSION, 6, 'v6 is the quality-provenance migration')
       const columns = db.all('PRAGMA table_info(fact)').map((row) => row.name)
       for (const column of ['origin', 'quality', 'usage', 'role']) t.ok(columns.includes(column), `fact.${column} exists`)
       const indexes = db.all('PRAGMA index_list(fact)').map((row) => row.name)
@@ -97,7 +97,7 @@ export const suites = {
       first.close()
 
       const upgraded = openDb(path)
-      t.eq(upgraded.userVersion(), 5, 'stamped v5')
+      t.eq(upgraded.userVersion(), 6, 'stamped v6')
       t.eq(upgraded.get('SELECT COUNT(*) AS n FROM fact').n, before.n, 'no fact lost')
       const rows = upgraded.all('SELECT id, origin, quality, usage, role, object FROM fact ORDER BY id')
       const doc = rows.find((row) => row.id === 'f_old_doc')
@@ -113,7 +113,7 @@ export const suites = {
 
       // Re-open: the v4/v5 migrations are idempotent.
       const again = openDb(path)
-      t.eq(again.userVersion(), 5, 'still v5')
+      t.eq(again.userVersion(), 6, 'still v6')
       t.eq(again.all("SELECT COUNT(*) AS n FROM fact WHERE origin = 'authored'")[0].n, 1, 'no double backfill')
       t.eq(again.all("SELECT COUNT(*) AS n FROM fact WHERE quality = 'C' AND usage = 'reference'")[0].n, 1, 'quality stable')
       again.close()

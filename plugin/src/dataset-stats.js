@@ -12,7 +12,7 @@
  * Pure read: no writes, no FTS rebuild, no model.
  */
 
-import { classifyQuality, normalizeQuality, QUALITY_TIERS, averageLength, headingRatio } from './quality.js'
+import { classifyQuality, normalizeQuality, QUALITY_TIERS, averageLength, headingRatio, provenanceFor } from './quality.js'
 import { normalizeRole, roleForSourceKind } from './role.js'
 import { normalizeOrigin, originForSourceKind } from './origin.js'
 import { splitOf } from './split.js'
@@ -37,7 +37,7 @@ export function datasetStats(db, { now = Date.now(), seed = 7 } = {}) {
   const candidates = []
   for (const row of db.all(
     `SELECT id, subject, predicate, object, source_kind, source_ref, origin, quality, role,
-            status, valid_to, quarantine, valid_from
+            quality_score, provenance, confidence, status, valid_to, quarantine, valid_from
        FROM fact ORDER BY id`,
   )) {
     const live =
@@ -51,6 +51,10 @@ export function datasetStats(db, { now = Date.now(), seed = 7 } = {}) {
       text,
       origin: normalizeOrigin(row.origin, originForSourceKind(row.source_kind)),
       quality: qualityOf(row, row.object ?? text),
+      quality_score: row.quality_score === undefined || row.quality_score === null
+        ? undefined
+        : Number(row.quality_score),
+      provenance: row.provenance ?? provenanceFor(row),
       role: normalizeRole(row.role ?? roleForSourceKind(row.source_kind)),
       live,
       valid_from: Number(row.valid_from ?? 0),
@@ -83,6 +87,8 @@ export function datasetStats(db, { now = Date.now(), seed = 7 } = {}) {
     })
   }
 
+  // v6: the stored tier is derived from score + provenance (shorter usable
+  // facts become B), so keep the same A/B + role gate as the exporter.
   const eligible = candidates.filter(
     (row) => row.live && QUALITY.has(row.quality) && EXPORTABLE_ROLES.has(row.role),
   )
@@ -100,7 +106,7 @@ export function datasetStats(db, { now = Date.now(), seed = 7 } = {}) {
     if (splitOf(row.id, seed) === 'val') val += 1
     else train += 1
   }
-  const lowQuality = candidates.filter((row) => row.quality === 'C' || row.quality === 'D')
+  const lowQuality = candidates.filter((row) => row.quality === 'C' || row.quality === 'D' || row.provenance === 'reference' || row.provenance === 'junk')
   const texts = eligible.map((row) => row.text)
   return {
     candidates: candidates.length,

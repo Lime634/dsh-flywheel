@@ -89,7 +89,9 @@ CREATE TABLE IF NOT EXISTS fact(
   -- T10: three uses of one library (Brief / Dataset / Reference, WBS-T10 §0).
   -- Default 'C'/'reference' is the conservative side: a row only enters an
   -- output by an explicit quality classification (write path or migration).
-  quality      TEXT NOT NULL DEFAULT 'C',        -- A note | B paragraph | C index | D junk
+  quality      TEXT NOT NULL DEFAULT 'C',        -- A note | B usable fact/paragraph | C reference | D junk
+  quality_score REAL NOT NULL DEFAULT 0.5,       -- 0..1 continuous utility score (v6)
+  provenance   TEXT NOT NULL DEFAULT 'observed', -- authored | observed | reference | junk (v6)
   usage        TEXT NOT NULL DEFAULT 'reference',-- brief+dataset | reference | none
   role         TEXT,                             -- user | assistant | tool (Dataset label)
   seg          TEXT NOT NULL DEFAULT '',

@@ -294,3 +294,80 @@ export function averageLength(texts) {
   const total = items.reduce((sum, text) => sum + codePointLength(text), 0)
   return Math.round((total / items.length) * 10) / 10
 }
+
+/**
+ * Provenance axis (v6): where a row came from, independent of readability.
+ *   authored  human-written/reviewed note or doc prose
+ *   observed  machine-captured fact from a session
+ *   reference imported index/heading kept only for search
+ *   junk      extraction residue that should never leave Reference
+ */
+export function provenanceFor(meta = {}) {
+  const subject = String(meta.subject ?? '')
+  const ref = String(meta.source_ref ?? '')
+  const kind = String(meta.source_kind ?? meta.kind ?? '').trim().toLowerCase()
+  const origin = String(meta.origin ?? '').trim().toLowerCase()
+  if (subject.startsWith('stack:') || /(?:^|[/:])import-stack\.md(?:#L\d+)?$/.test(ref)) return 'reference'
+  if (origin === 'authored') return 'authored'
+  if (kind === 'doc') return 'reference'
+  return 'observed'
+}
+
+/**
+ * v6 profile: keep the classifier's readability signal, but decide the stored
+ * tier from provenance + usability instead of prose shape alone. Short atomic
+ * facts with a verb and provenance are usable memory units → B, not C.
+ *
+ * @returns {{tier:'A'|'B'|'C'|'D', score:number, provenance:string, reason:string, signals:object}}
+ */
+export function evaluateFact(text, meta = {}) {
+  const classified = classifyQuality(text, meta)
+  const provenance = provenanceFor(meta)
+  const signals = classified.signals ?? {}
+  const confidence = Number(meta.confidence ?? 0.8)
+  let tier = classified.tier
+  let score = classified.score
+  let reason = classified.reason
+
+  if (provenance === 'reference') {
+    tier = 'C'
+    score = Math.min(score, 0.2)
+    reason = 'reference'
+  } else if (signals.heading || tier === 'D') {
+    tier = 'D'
+    score = Math.min(score, 0.1)
+  } else if (provenance === 'authored') {
+    if (String(meta.source_kind ?? '') === 'note') {
+      tier = 'A'
+      score = Math.max(score, 0.9)
+      reason = 'authored_note'
+    } else if (classified.tier === 'A' || classified.tier === 'B') {
+      tier = 'B'
+      score = Math.max(score, 0.7)
+    } else {
+      tier = 'C'
+      score = Math.min(score, 0.35)
+    }
+  } else {
+    const value = compact(text)
+    const artifact = /[|{}\[\]()<>`]|^\s*[-*/#]/.test(value) || /[:：]\s*[A-Za-z0-9_.\/-]+/.test(value)
+    const usable =
+      !signals.heading &&
+      !artifact &&
+      Number(signals.length ?? 0) >= 16 &&
+      Number(signals.length ?? 0) <= 240 &&
+      Boolean(signals.verbs) &&
+      confidence >= 0.6 &&
+      (Boolean(signals.sentence) || Number(signals.density_hits ?? 0) >= 2)
+    if (usable) {
+      tier = 'B'
+      score = Math.max(score, 0.65)
+      reason = 'observed_usable'
+    } else {
+      tier = 'C'
+      score = Math.min(score, 0.35)
+    }
+  }
+  const finalProvenance = tier === 'D' && provenance === 'observed' ? 'junk' : provenance
+  return { tier, score, provenance: finalProvenance, reason, signals }
+}

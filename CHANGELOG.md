@@ -3,6 +3,15 @@
 本文件格式遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，
 版本号遵循 [Semantic Versioning](https://semver.org/lang/zh-CN/)。
 
+## [0.5.0] - 2026-12-01
+
+### Changed
+
+- 质量模型升级到 schema v6：新增 `quality_score`（0–1 连续分）与 `provenance`（authored / observed / reference / junk）两轴；A–D 作为展示层派生值保留
+- A/B 门槛不再按“像不像文章”判断：手写 notes 为 A；有动词、来源可追溯、非碎片的 observed 事实可进 B；dsh-stack 导入标题/索引强制 C/reference；抽取残渣 D/junk
+- 短原子事实不再一刀切降 C；训练集与面板使用同一套 tier gate
+- 迁移 v6 会为存量事实回填 score/provenance 并重算 tier
+
 ## [0.4.1] - 2026-12-01
 
 ### Fixed
