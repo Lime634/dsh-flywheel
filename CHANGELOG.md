@@ -3,6 +3,14 @@
 本文件格式遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，
 版本号遵循 [Semantic Versioning](https://semver.org/lang/zh-CN/)。
 
+## [0.5.1] - 2026-12-01
+
+### Fixed
+
+- 召回 rerank 增加 quality/provenance 先验与 T3 低信任惩罚；junk/D 直接不进入注入
+- 修复 T3 推断碎片（如 github 出口那条）排在 authored A/B 事实前面的问题；`recall github` 现在 A 级 GitHub 规则排前
+- 更新 eval 基线（rerank 权重 bm25 0.25 / cos 0.20 / quality 0.10）
+
 ## [0.5.0] - 2026-12-01
 
 ### Changed

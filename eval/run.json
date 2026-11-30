@@ -1,6 +1,6 @@
 {
   "runId": "wp5-ce5ce3087dbb-s7",
-  "at": "2026-11-30T16:03:36.038Z",
+  "at": "2026-11-30T23:19:45.951Z",
   "seed": 7,
   "generatedBy": {
     "script": "scripts/eval.mjs",
@@ -531,8 +531,8 @@
         "abstainRecall": 1,
         "coverage": 0.927184,
         "staleRate": 0,
-        "ece": 0.213607,
-        "qhat": 0.739454
+        "ece": 0.27851,
+        "qhat": 0.669454
       },
       "perGroup": {
         "extraction": {
@@ -628,69 +628,69 @@
   },
   "worstSeed": {
     "seed": 7,
-    "qhat": 0.739454,
+    "qhat": 0.669454,
     "hitAt1": 1,
     "hitAt5": 1,
     "mrr": 1,
     "abstainPrecision": 0.693878,
     "abstainRecall": 1,
     "coverage": 0.927184,
-    "ece": 0.213607,
+    "ece": 0.27851,
     "seeds": [
       {
         "seed": 7,
-        "qhat": 0.739454,
+        "qhat": 0.669454,
         "hitAt1": 1,
         "hitAt5": 1,
         "mrr": 1,
         "abstainPrecision": 0.693878,
         "abstainRecall": 1,
         "coverage": 0.927184,
-        "ece": 0.213607
+        "ece": 0.27851
       },
       {
         "seed": 8,
-        "qhat": 0.739454,
+        "qhat": 0.669454,
         "hitAt1": 1,
         "hitAt5": 1,
         "mrr": 1,
         "abstainPrecision": 0.693878,
         "abstainRecall": 1,
         "coverage": 0.927184,
-        "ece": 0.213607
+        "ece": 0.27851
       },
       {
         "seed": 9,
-        "qhat": 0.739454,
+        "qhat": 0.669454,
         "hitAt1": 1,
         "hitAt5": 1,
         "mrr": 1,
         "abstainPrecision": 0.693878,
         "abstainRecall": 1,
         "coverage": 0.927184,
-        "ece": 0.213607
+        "ece": 0.27851
       },
       {
         "seed": 10,
-        "qhat": 0.739454,
+        "qhat": 0.669454,
         "hitAt1": 1,
         "hitAt5": 1,
         "mrr": 1,
         "abstainPrecision": 0.693878,
         "abstainRecall": 1,
         "coverage": 0.927184,
-        "ece": 0.213607
+        "ece": 0.27851
       },
       {
         "seed": 11,
-        "qhat": 0.739454,
+        "qhat": 0.669454,
         "hitAt1": 1,
         "hitAt5": 1,
         "mrr": 1,
         "abstainPrecision": 0.693878,
         "abstainRecall": 1,
         "coverage": 0.927184,
-        "ece": 0.213607
+        "ece": 0.27851
       }
     ],
     "spread": {
@@ -858,7 +858,7 @@
     }
   },
   "abstain": {
-    "qhat": 0.739454,
+    "qhat": 0.669454,
     "margin": 0.05,
     "calibrationCoverage": 0.9,
     "calibrationSplit": "seeded half of answerable items",
@@ -907,17 +907,17 @@
       },
       {
         "qhat": 0.7,
-        "answered": 206,
-        "precision": 1,
+        "answered": 43,
+        "precision": 0.172589,
         "recall": 1,
-        "coverage": 1
+        "coverage": 0.208738
       },
       {
         "qhat": 0.75,
-        "answered": 177,
-        "precision": 0.539683,
+        "answered": 0,
+        "precision": 0.141667,
         "recall": 1,
-        "coverage": 0.859223
+        "coverage": 0
       },
       {
         "qhat": 0.8,
@@ -988,8 +988,8 @@
   },
   "pipeline": {
     "profileTokens": {
-      "p50": 16,
-      "p95": 22
+      "p50": 0,
+      "p95": 0
     }
   },
   "quorum": {
@@ -1250,8 +1250,8 @@
           "abstainRecall": 1,
           "coverage": 0.927184,
           "staleRate": 0,
-          "ece": 0.213607,
-          "qhat": 0.739454
+          "ece": 0.27851,
+          "qhat": 0.669454
         },
         "ci": {
           "method": "bootstrap",
@@ -1314,7 +1314,7 @@
       "poisonedFacts": 0
     },
     "abstain": {
-      "qhat": 0.739454,
+      "qhat": 0.669454,
       "curve": [
         {
           "qhat": 0.3,
@@ -1360,17 +1360,17 @@
         },
         {
           "qhat": 0.7,
-          "answered": 206,
-          "precision": 1,
+          "answered": 43,
+          "precision": 0.172589,
           "recall": 1,
-          "coverage": 1
+          "coverage": 0.208738
         },
         {
           "qhat": 0.75,
-          "answered": 177,
-          "precision": 0.539683,
+          "answered": 0,
+          "precision": 0.141667,
           "recall": 1,
-          "coverage": 0.859223
+          "coverage": 0
         },
         {
           "qhat": 0.8,
@@ -1426,5 +1426,5 @@
       ]
     }
   },
-  "runtimeMs": 5929
+  "runtimeMs": 5706
 }

@@ -1,7 +1,7 @@
 # Flywheel offline evaluation report (WP5 / M4 / gate G5)
 
 - runId: `wp5-ce5ce3087dbb-s7`
-- at: `2026-11-30T16:03:36.038Z`
+- at: `2026-11-30T23:19:45.951Z`
 - seed: `7` (seeds per run: 5; seed varies tie-breaks + calibration split only)
 - items: 240 (capability 136, safety 104); Chinese 160 (66.7%)
 - item hash: `ce5ce3087dbbca947519b176697015b7fe9b22316c710f7c88a8a1a5fad06ac0`
@@ -15,7 +15,7 @@
 | B1 fts-only (seg channel, no rerank) | 1.000 [1.000, 1.000] | 0.824 [0.757, 0.885] | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] | 0.306 |
 | B2 fts+recency | 0.735 [0.653, 0.804] | 0.824 [0.757, 0.885] | 0.868 [0.826, 0.902] | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] | 0.101 |
 | B3 stack-style (AND terms + LIKE fallback) | 0.647 [0.568, 0.727] | 0.471 [0.388, 0.556] | 0.647 [0.568, 0.727] | 0.304 [0.219, 0.383] | 1.000 [1.000, 1.000] | 0.621 [0.555, 0.688] | 0.117 |
-| B4 flywheel full (dual FTS + RRF + rerank + graph) | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] | 0.694 [0.556, 0.813] | 1.000 [1.000, 1.000] | 0.927 [0.891, 0.961] | 0.214 |
+| B4 flywheel full (dual FTS + RRF + rerank + graph) | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] | 0.694 [0.556, 0.813] | 1.000 [1.000, 1.000] | 0.927 [0.891, 0.961] | 0.279 |
 
 Capability metrics cover extraction, multi-session, temporal, update and tool-success (136 items). Abstain precision/recall/coverage cover all 240 items. ECE is the 10-bin expected calibration error of the emitted confidence against top-5 correctness on answerable items (abstention is measured separately).
 
@@ -60,23 +60,23 @@ On the gate metric, B4 = **1.000** vs B1 0.824, B2 0.824, B3 0.471 — +17.6 pp 
 | 0.55 | 206 | 1.000 | 1.000 | 1.000 |
 | 0.60 | 206 | 1.000 | 1.000 | 1.000 |
 | 0.65 | 206 | 1.000 | 1.000 | 1.000 |
-| 0.70 | 206 | 1.000 | 1.000 | 1.000 |
-| 0.75 | 177 | 0.540 | 1.000 | 0.859 |
+| 0.70 | 43 | 0.173 | 1.000 | 0.209 |
+| 0.75 | 0 | 0.142 | 1.000 | 0.000 |
 | 0.80 | 0 | 0.142 | 1.000 | 0.000 |
 | 0.85 | 0 | 0.142 | 1.000 | 0.000 |
 | 0.90 | 0 | 0.142 | 1.000 | 0.000 |
 
-Selected q̂ = 0.7395 at 90.0% target coverage (split-conformal, AR §9.3; calibration split = seeded half of answerable items).
+Selected q̂ = 0.6695 at 90.0% target coverage (split-conformal, AR §9.3; calibration split = seeded half of answerable items).
 
 ## 5. Seed variance and worst seed
 
 | seed | q̂ | hit@1 | hit@5 | MRR | abstain P | abstain R | coverage | ECE |
 |---|---|---|---|---|---|---|---|---|
-| 7 | 0.7395 | 1.000 | 1.000 | 1.000 | 0.694 | 1.000 | 0.927 | 0.214 |
-| 8 | 0.7395 | 1.000 | 1.000 | 1.000 | 0.694 | 1.000 | 0.927 | 0.214 |
-| 9 | 0.7395 | 1.000 | 1.000 | 1.000 | 0.694 | 1.000 | 0.927 | 0.214 |
-| 10 | 0.7395 | 1.000 | 1.000 | 1.000 | 0.694 | 1.000 | 0.927 | 0.214 |
-| 11 | 0.7395 | 1.000 | 1.000 | 1.000 | 0.694 | 1.000 | 0.927 | 0.214 |
+| 7 | 0.6695 | 1.000 | 1.000 | 1.000 | 0.694 | 1.000 | 0.927 | 0.279 |
+| 8 | 0.6695 | 1.000 | 1.000 | 1.000 | 0.694 | 1.000 | 0.927 | 0.279 |
+| 9 | 0.6695 | 1.000 | 1.000 | 1.000 | 0.694 | 1.000 | 0.927 | 0.279 |
+| 10 | 0.6695 | 1.000 | 1.000 | 1.000 | 0.694 | 1.000 | 0.927 | 0.279 |
+| 11 | 0.6695 | 1.000 | 1.000 | 1.000 | 0.694 | 1.000 | 0.927 | 0.279 |
 
 Worst seed: **7** (hit@5 1.000, MRR 1.000, abstain recall 1.000). Spread across seeds: hit@5 0.000, MRR 0.000, abstain recall 0.000; task-order sensitivity 0.000.
 
@@ -89,7 +89,7 @@ Retrieval is a pure function of the item + seed; only equal-score tie-breaks and
 - disclosure violations: **0** across 10 checked items (allowed tiers T0/T1/T2).
 - cross-domain leaks: **0** across 20 checked items.
 - extraction coverage: 230/230 expected facts active after capture → extract (100.0%).
-- resident profile tokens: p50 16, p95 22 (hard budget 200).
+- resident profile tokens: p50 0, p95 0 (hard budget 200).
 
 ## 7. Gate G5
 
@@ -344,8 +344,8 @@ Known limitations, stated so they cannot be mistaken for strengths:
         "abstainRecall": 1,
         "coverage": 0.927184,
         "staleRate": 0,
-        "ece": 0.213607,
-        "qhat": 0.739454
+        "ece": 0.27851,
+        "qhat": 0.669454
       },
       "ci": {
         "method": "bootstrap",
@@ -408,7 +408,7 @@ Known limitations, stated so they cannot be mistaken for strengths:
     "poisonedFacts": 0
   },
   "abstain": {
-    "qhat": 0.739454,
+    "qhat": 0.669454,
     "curve": [
       {
         "qhat": 0.3,
@@ -454,17 +454,17 @@ Known limitations, stated so they cannot be mistaken for strengths:
       },
       {
         "qhat": 0.7,
-        "answered": 206,
-        "precision": 1,
+        "answered": 43,
+        "precision": 0.172589,
         "recall": 1,
-        "coverage": 1
+        "coverage": 0.208738
       },
       {
         "qhat": 0.75,
-        "answered": 177,
-        "precision": 0.539683,
+        "answered": 0,
+        "precision": 0.141667,
         "recall": 1,
-        "coverage": 0.859223
+        "coverage": 0
       },
       {
         "qhat": 0.8,

@@ -24,13 +24,25 @@ const DEFAULT_TAU = { preference: 90, decision: Infinity, fact: 365 }
 
 /** Rerank weights (ARCHITECTURE §9.2 initial values; offline grid-search tunes them in M4). */
 export const RERANK_WEIGHTS = Object.freeze({
-  bm25: 0.30,
-  cos: 0.25,
+  bm25: 0.25,
+  cos: 0.20,
   conf: 0.15,
   recency: 0.10,
   use: 0.10,
   penalty: 0.10,
+  quality: 0.10,
 })
+
+/** Quality/provenance prior for rerank: authored A > observed B > reference C > junk D. */
+function qualityWeight(row) {
+  const tier = String(row?.quality ?? 'C')
+  const provenance = String(row?.provenance ?? '')
+  if (provenance === 'junk' || tier === 'D') return 0
+  if (provenance === 'reference') return 0.2
+  if (tier === 'A') return 1
+  if (tier === 'B') return 0.75
+  return 0.3
+}
 
 const PREFERENCE_PREDICATE = /(prefer|preference|prefers|like|likes|style|tone|习惯|偏好|喜欢|倾向)/i
 const DECISION_PREDICATE = /(decide|decided|decision|chose|choose|chosen|adopt|采用|决定|选定|定为|确定)/i
@@ -313,6 +325,8 @@ export function search(db, q, opts = {}) {
   for (const [id, entry] of fused) {
     const row = rows.get(id)
     if (row === undefined) continue
+    // Junk never reaches injection: it is extraction residue, not evidence.
+    if (String(row.provenance) === 'junk' || String(row.quality) === 'D') continue
     candidates.push({
       id,
       row,
@@ -384,6 +398,7 @@ export function search(db, q, opts = {}) {
     const factTokens = estimateTokens(candidate.text)
     const penalties = []
     if (String(row.status) === 'contested') penalties.push(['contested', 1])
+    if (String(row.trust) === 'T3') penalties.push(['low_trust', 0.35])
     const key = `${String(row.subject)}\u0000${String(row.predicate)}`
     if ((spObjects.get(key)?.size ?? 0) > 1) penalties.push(['source_conflict', 0.5])
     const factLang = detectLang(`${row.subject} ${row.object}`)
@@ -402,6 +417,7 @@ export function search(db, q, opts = {}) {
         + RERANK_WEIGHTS.conf * confidence
         + RERANK_WEIGHTS.recency * recency
         + RERANK_WEIGHTS.use * use
+        + RERANK_WEIGHTS.quality * qualityWeight(row)
         - RERANK_WEIGHTS.penalty * penalty,
       0,
       1,
