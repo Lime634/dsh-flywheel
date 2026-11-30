@@ -130,7 +130,9 @@ export function importNotes({ db, notesPath, cwd = process.cwd(), now = Date.now
         usage: 'brief+dataset',
         role: 'user',
         source_ref: `f:${shown}#L${note.line}`,
-        valid_from: note.validFrom,
+        // A note dated today is valid from today, not from 08:00 UTC (UTC midnight
+        // can be in the future for UTC+8 users); clamp future dates to now.
+        valid_from: Math.min(note.validFrom, now),
       }
       const result = applyDraft(db, draft, { now })
       if (result.created > 0) {
