@@ -20,6 +20,7 @@
  *                                 [--dry-run] [--json]
  */
 
+import { createHash } from 'node:crypto'
 import { existsSync, readFileSync } from 'node:fs'
 import { homedir } from 'node:os'
 import { dirname, isAbsolute, join, relative, resolve } from 'node:path'
@@ -119,7 +120,8 @@ export function importNotes({ db, notesPath, cwd = process.cwd(), now = Date.now
   db.tx(() => {
     for (const note of notes) {
       const draft = {
-        subject: `notes:${shown}:${note.line}`,
+        // Content-addressed subject: idempotent across cwd, path and line shifts.
+        subject: `notes:${createHash('sha256').update(note.text).digest('hex').slice(0, 16)}`,
         predicate: 'note',
         object: note.text,
         polarity: 1,
