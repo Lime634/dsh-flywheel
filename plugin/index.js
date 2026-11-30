@@ -1,5 +1,5 @@
 /**
- * @local/dsh-flywheel — entry point.
+ * dsh-flywheel — entry point.
  *
  * Wiring only: config → db → capture hook → commands / tools / resident block.
  * Every heavy module is pure and testable without a Cordis context (§4.1).

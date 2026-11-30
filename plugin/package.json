@@ -1,8 +1,23 @@
 {
-  "name": "@local/dsh-flywheel",
+  "name": "dsh-flywheel",
   "version": "0.3.1",
-  "private": true,
+  "private": false,
   "description": "Local memory flywheel for DeepSeek Harness: zero-model-call capture and recall over a single SQLite file, hard injection budgets, auditable export.",
+  "license": "MIT",
+  "author": "Lime634",
+  "homepage": "https://github.com/Lime634/dsh-flywheel",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Lime634/dsh-flywheel.git",
+    "directory": "plugin"
+  },
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "memory",
+    "sqlite",
+    "local-first"
+  ],
   "type": "module",
   "main": "index.js",
   "exports": {

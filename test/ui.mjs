@@ -449,7 +449,7 @@ async function checkBundle(t) {
   t.eq(check.status, 0, `node --check client.js failed: ${check.stderr?.split('\n').slice(0, 3).join(' ')}`)
 
   const loaded = await loadBundle()
-  t.eq(loaded.definition.id, '@local/dsh-flywheel', 'module id')
+  t.eq(loaded.definition.id, 'dsh-flywheel', 'module id')
   t.eq(typeof loaded.definition.factory, 'function', 'factory is a function')
   t.ok(Object.keys(loaded.definition).length === 2, 'definition carries only id + factory')
   t.ok(/window\.__ModuleLoader__\.load\(\{/.test(loaded.source), 'module wrapper present')
@@ -459,7 +459,7 @@ async function checkBundle(t) {
 
   t.eq(calls.tabs.length, 1, 'registers exactly one right-Sidebar tab')
   const tab = calls.tabs[0]
-  t.eq(tab.id, '@local/dsh-flywheel', 'tab id')
+  t.eq(tab.id, 'dsh-flywheel', 'tab id')
   t.eq(tab.kind, 'flywheel-memory', 'tab kind')
   t.eq(tab.keepMounted, true, 'keepMounted')
   t.eq(typeof tab.title, 'function', 'title thunk')
@@ -471,7 +471,7 @@ async function checkBundle(t) {
   t.eq(calls.slots.length, 1, 'registers exactly one tab body')
   const slot = calls.slots[0]
   t.eq(slot.definition.name, 'sidebar.right.pane.tab', 'slot name')
-  t.eq(slot.definition.key, '@local/dsh-flywheel', 'slot key')
+  t.eq(slot.definition.key, 'dsh-flywheel', 'slot key')
   t.eq(slot.definition.locale, 'dshFlywheel', 'slot locale namespace')
   t.eq(typeof slot.body, 'function', 'slot body is a component')
   const injected = slot.definition.inject('s1')

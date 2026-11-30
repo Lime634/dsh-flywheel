@@ -1,6 +1,6 @@
 # 发布与回滚（RELEASE）
 
-> 适用：`@local/dsh-flywheel` 0.3.0 / schema v5，DSH Web profile `web`（`127.0.0.1:3080`）。
+> 适用：`dsh-flywheel` 0.3.0 / schema v5，DSH Web profile `web`（`127.0.0.1:3080`）。
 > 原则：**配置层先演练，服务层后执行**；任何会中断当前会话的动作都必须由用户确认。
 > 相关：[OPERATIONS.md](OPERATIONS.md)、[MIGRATION.md](MIGRATION.md)、[README.md](../README.md)。
 
@@ -72,14 +72,14 @@ dsh --profile web --dump-config | grep -A3 "id: flywheel"
 
 ```bash
 curl -s -o /tmp/fw-client.js -w '%{http_code} %{size_download}\n' \
-  'http://127.0.0.1:3080/plugins/??@local/dsh-flywheel/client.js'
+  'http://127.0.0.1:3080/plugins/??dsh-flywheel/client.js'
 grep -c '记忆飞轮' /tmp/fw-client.js        # ≥ 1
 ```
 
 浏览器 DevTools Console 辅助确认：
 
 ```js
-performance.getEntriesByType('resource').filter(e => e.name.includes('@local/dsh-flywheel')).length  // 1
+performance.getEntriesByType('resource').filter(e => e.name.includes('dsh-flywheel')).length  // 1
 ```
 
 > 404 的最常见原因不是插件坏，而是**服务启动早于 profile 注册**——先看 `systemctl --user show dsh-web -p ActiveEnterTimestamp` 与插件注册时间，必要时按 §3 重启；或先按 §2.5 起 staging 验证。
@@ -187,9 +187,9 @@ ls -l "$STAGE/.dsh-flywheel/flywheel.db"     # 实测 282624 B（另有 -wal）
 # 5) 客户端 bundle 真的被服务端编出（200 + 内容核对）
 #    <token> 取启动日志里打印的 URL 参数（dsh web: http://127.0.0.1:3097/?token=…）
 curl -sL -c /tmp/fw.jar "http://127.0.0.1:3097/?token=<token>" -o /tmp/fw-index.html      # 200
-grep -o 'plugins/??[^"]*' /tmp/fw-index.html | grep flywheel                              # 含 @local/dsh-flywheel/client.js
+grep -o 'plugins/??[^"]*' /tmp/fw-index.html | grep flywheel                              # 含 dsh-flywheel/client.js
 curl -s -b /tmp/fw.jar -o /tmp/fw-only.js -w '%{http_code} %{size_download}\n' \
-  "http://127.0.0.1:3097/plugins/??@local/dsh-flywheel/client.js&rev=ca95a4f308be"
+  "http://127.0.0.1:3097/plugins/??dsh-flywheel/client.js&rev=ca95a4f308be"
 #   实测：200 47574，且 grep -c 记忆飞轮 /tmp/fw-only.js = 1
 
 # 6) 终止 staging，确认线上未动
@@ -253,7 +253,7 @@ journalctl --user -u dsh-web -n 50 --no-pager | grep -i flywheel
 
 # 客户端 bundle（判据：200 + 含"记忆飞轮"；staging 实测 200 47574）
 curl -s -o /tmp/fw-client.js -w '%{http_code} %{size_download}\n' \
-  'http://127.0.0.1:3080/plugins/??@local/dsh-flywheel/client.js'
+  'http://127.0.0.1:3080/plugins/??dsh-flywheel/client.js'
 grep -c '记忆飞轮' /tmp/fw-client.js        # ≥ 1
 ```
 

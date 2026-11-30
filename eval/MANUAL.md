@@ -1,6 +1,6 @@
 # Flywheel 手动验收清单（WP6 / T9.4 / G6）
 
-> 适用：`@local/dsh-flywheel` 0.2.0 + DSH Web（profile `web`，http://127.0.0.1:3080）。
+> 适用：`dsh-flywheel` 0.2.0 + DSH Web（profile `web`，http://127.0.0.1:3080）。
 > 出口门：**14/14 通过 = G6**。每条都要在「结果」列写 `通过` 或 `不通过 + 一句话证据`。
 > 本表是**人工**验收（真实渲染、点击、持久化）。无头静态检查见 `node test/run.mjs wp6 --no-color`，
 > 数据契约见 `docs/panel-data.md`。**全部 14 项都不调用模型**（面板只读本地文件；检索/动作都走本地 SQLite 与 Host 命令）。
@@ -11,7 +11,7 @@
    `grep -n dsh-flywheel ~/.dsh/profiles/web/package.json` 有 `link:` 依赖（T0.5 已完成）。
    Host 侧面板投影与 `/flywheel set` 已接线（`plugin/index.js::refreshPanel` / `handlers.set`）。
    **profile 改过之后必须重启一次 `dsh-web.service`**：服务只在启动时枚举客户端插件，否则右栏根本不会出现
-   「记忆飞轮」卡片（DevTools 里 `performance` 搜不到 `@local/dsh-flywheel/client.js`，该 URL 直接请求是 404）。
+   「记忆飞轮」卡片（DevTools 里 `performance` 搜不到 `dsh-flywheel/client.js`，该 URL 直接请求是 404）。
 2. **客户端 bundle 已装载**（改过 `plugin/client.js` 才需要）：按 `docs/panel-data.md` §7 的 4 步重载
    （`pnpm run dev:web` 热更新，或 `systemctl --user restart dsh-web.service` + 刷新页面）。
    **已知限制**：这一步自动化跑不到——测试进程不能重启正在服务当前会话的 `dsh-web`。
@@ -84,7 +84,7 @@
 
 | 症状 | 先查 |
 |---|---|
-| 右栏没有「记忆飞轮」卡片 | `plugin/client.js` 是否随服务重启装载；服务日志有无 `@local/dsh-flywheel` 装载错误；浏览器控制台 `__ModuleLoader__` 是否含该 id |
+| 右栏没有「记忆飞轮」卡片 | `plugin/client.js` 是否随服务重启装载；服务日志有无 `dsh-flywheel` 装载错误；浏览器控制台 `__ModuleLoader__` 是否含该 id |
 | 面板一直空态 | `<workspace>/.dsh-flywheel/panel.json` 是否存在（`/flywheel panel` 刷新）；Host 投影是否用了 `workingDirectory.get(session)` 的 cwd；路径是否固定 `.dsh-flywheel`（非默认 `config.root` 客户端不感知） |
 | 隐私按钮不出现 | 工作区根是否有 `docs/privacy.md`（Host 写的是相对路径）；这是设计好的降级，不是错误 |
 | 搜索没反应 | 输入的是否为 `panel.recent` 里的词；`recent` 是否为空；`searchModel` 是否因 `last_recall.query` 相同而走了 recall 分支（显示 Host 命中） |

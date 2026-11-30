@@ -1,6 +1,6 @@
 # Flywheel 面板数据契约（Host ↔ Client）
 
-> 适用：`@local/dsh-flywheel` 0.1.x，DSH Web client（右栏 tab `记忆飞轮 / Flywheel`）。
+> 适用：`dsh-flywheel` 0.1.x，DSH Web client（右栏 tab `记忆飞轮 / Flywheel`）。
 > 读者：改 `plugin/client.js` 的人、维护 Host 投影的人、执行 `eval/MANUAL.md` 的人。
 > 相关：`ARCHITECTURE.md` §4.1 / §10.1–§10.3 / §15，`WBS.md` WP6，`docs/privacy.md`。
 
@@ -504,7 +504,7 @@ Host 投影来源（都是既有纯函数/数据）：
 
 ## 6. 客户端行为（`plugin/client.js`）
 
-- **一个右栏 tab**：`ctx.sidebarRightTabs.register({ id: '@local/dsh-flywheel', kind: 'flywheel-memory',
+- **一个右栏 tab**：`ctx.sidebarRightTabs.register({ id: 'dsh-flywheel', kind: 'flywheel-memory',
   keepMounted: true, title, guide: [{ id: 'memory', order: 10, … }] })`；
   注入清单固定为 `slots, locale, sidebarRight, sidebarRightTabs, remote, remote.workspaceFiles`
   （`commands` Remote 在点击时通过 `ctx.remote.commands` 惰性访问，不写进 inject——缺失时面板要能降级渲染，
@@ -551,8 +551,8 @@ Host 投影来源（都是既有纯函数/数据）：
 `eval/MANUAL.md` 的人工清单确认；第 1 步的 `pnpm install` **不需要**（插件已在 profile 里 `link:`）。
 
 **怎么确认 bundle 真的被装载**：打开 GUI 后在 DevTools Console 执行
-`performance.getEntriesByType('resource').filter(e => e.name.includes('@local/dsh-flywheel')).length`，
-应为 1；或直接请求 `http://127.0.0.1:3080/plugins/??@local/dsh-flywheel/client.js` 应返回 200 而不是 404。
+`performance.getEntriesByType('resource').filter(e => e.name.includes('dsh-flywheel')).length`，
+应为 1；或直接请求 `http://127.0.0.1:3080/plugins/??dsh-flywheel/client.js` 应返回 200 而不是 404。
 如果 profile 是在服务启动**之后**才加入 flywheel 的，这两个检查都会失败（服务只在启动时枚举插件），
 此时必须重启 `dsh-web.service`——这正是本阶段无法自动化的那一步。
 

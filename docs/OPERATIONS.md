@@ -1,6 +1,6 @@
 # Flywheel 运维手册（OPERATIONS）
 
-> 适用：`@local/dsh-flywheel` 0.3.0，DSH Web profile `web`（`http://127.0.0.1:3080`），单机单用户；schema v5（T10 起）。
+> 适用：`dsh-flywheel` 0.3.0，DSH Web profile `web`（`http://127.0.0.1:3080`），单机单用户；schema v5（T10 起）。
 > 读者：维护这台机器 DSH 的人。所有命令都在本机执行；除"重启服务"外都不需要联网。
 > 相关：[README.md](../README.md)、[MIGRATION.md](MIGRATION.md)、[RELEASE.md](RELEASE.md)、[privacy.md](privacy.md)、[panel-data.md](panel-data.md)。
 
@@ -26,7 +26,7 @@ ls -la *bak-flywheel*     # 确认至少保留一对已知可用的回滚点
 `package.json` 的 `dependencies` 增加一行（路径按实际仓库改）：
 
 ```json
-"@local/dsh-flywheel": "link:/home/lime/文档/deepseek-harness/default-workspace/dsh-workspace/flywheel/plugin"
+"dsh-flywheel": "link:/home/lime/文档/deepseek-harness/default-workspace/dsh-workspace/flywheel/plugin"
 ```
 
 ```bash
@@ -41,7 +41,7 @@ cd ~/.dsh/profiles/web && pnpm install
 # --- dsh-flywheel: 本地记忆飞轮（取代 dsh-stack；迁移完成前两者不得同时注入）---
 - insert:
     - id: flywheel
-      name: '@local/dsh-flywheel'
+      name: 'dsh-flywheel'
       config:
         root: .dsh-flywheel
 ```

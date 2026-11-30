@@ -1,5 +1,5 @@
 /**
- * @local/dsh-flywheel — right-Sidebar memory panel (WBS T6.1/T6.2).
+ * dsh-flywheel — right-Sidebar memory panel (WBS T6.1/T6.2).
  *
  * The Host (`plugin/index.js::refreshPanel` / `writeSettings`) projects the
  * local SQLite state into three workspace files:
@@ -53,13 +53,13 @@
  * served untouched, never compiled), and a single right-Sidebar tab.
  */
 window.__ModuleLoader__.load({
-  id: '@local/dsh-flywheel',
+  id: 'dsh-flywheel',
   factory(require) {
     const React = require('react')
     const { useCallback, useEffect, useMemo, useRef, useState } = React
     const h = React.createElement
 
-    const TAB_ID = '@local/dsh-flywheel'
+    const TAB_ID = 'dsh-flywheel'
     const TAB_KIND = 'flywheel-memory'
     const DATA_PATH = '.dsh-flywheel/panel.json'
     const RECALL_PATH = '.dsh-flywheel/last-recall.json'

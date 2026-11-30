@@ -1,7 +1,7 @@
 # Flywheel — 个人记忆飞轮工程架构 v1.1
 
 > 状态：设计定稿（v1.1，2026-11-30 第二轮文献交叉验证后修订），待实施。读者：接手实现的新会话 Agent（无本对话上下文）。
-> 定位：DeepSeek Harness 本地插件 `@local/dsh-flywheel`，采集会话 → 本地记忆 → 按需注入 → 可评测 → 数据导出（训练暂缓）。
+> 定位：DeepSeek Harness 本地插件 `dsh-flywheel`，采集会话 → 本地记忆 → 按需注入 → 可评测 → 数据导出（训练暂缓）。
 > 与现有 `~/.dsh/local-plugins/dsh-stack`（`.dsh-stack/memory.db`，FTS5 静态索引）是取代关系，不是并存关系；迁移方案见 §14.6。
 
 ---
@@ -215,7 +215,7 @@
 dsh-workspace/flywheel/
 ├── ARCHITECTURE.md            # 本文档
 ├── HANDOFF.md                 # 新会话启动指令
-├── plugin/                    # 实际插件（@local/dsh-flywheel）
+├── plugin/                    # 实际插件（dsh-flywheel）
 │   ├── package.json           # name/exports/dsh.client 元数据
 │   ├── cordis.patch.yml       # 挂载行
 │   ├── index.js               # 插件入口：注册命令、工具、钩子
@@ -910,7 +910,7 @@ seeds: 每次实验跑 3 个种子；报告均值 ± 标准差（Fragility, 2608
 
 ```yaml
 - id: flywheel
-  name: '@local/dsh-flywheel'
+  name: 'dsh-flywheel'
   config:
     root: .dsh-flywheel
     capture: { enabled: true, redact: true }
