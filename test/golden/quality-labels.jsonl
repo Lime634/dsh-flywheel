@@ -1,0 +1,100 @@
+{"id":"A-01","text":"DSH 已由 dsh-web.service（systemd 用户单元，MainPID 直挂 systemd）托管，重启用 systemctl --user restart dsh-web；禁止从 DSH 自己的工具调用里重启，因为工具调用会回收子树。","source_kind":"note","source_ref":"f:notes.md#L3","valid_from":1735689600000,"label":"A"}
+{"id":"A-02","text":"决定不装第三方插件：dsh-video-storyboard 需要 ffmpeg/yt-dlp/cookies/ASR，dsh-live-compact 会改历史且与内置 tool-result-pruner 叠加难预测；若要复查先看 notes。","source_kind":"note","source_ref":"f:notes.md#L4","valid_from":1735689600000,"label":"A"}
+{"id":"A-03","text":"当出站网络请求被阻断时，通过 ClashVerge 的本地控制接口调整系统代理设置；禁止通过控制屏幕模拟点击，包括截图与坐标点击，以避免误操作。","source_kind":"note","source_ref":"f:notes.md#L5","valid_from":1735689600000,"label":"A"}
+{"id":"A-04","text":"当用户声明成本敏感或预算紧张，且任务属于长对话编码任务时，优先尝试 WorkBuddy 的限时免费 Hy4 模型；若额度耗尽改用 MiniMax3；若试用套餐耗尽就停止。","source_kind":"note","source_ref":"f:notes.md#L6","valid_from":1735689600000,"label":"A"}
+{"id":"A-05","text":"导出流水线在本地运行，只读取数据库中的既有行，不调用任何模型，也不联网，任何一步失败都会留下可复现的记录。","source_kind":"note","source_ref":"f:notes.md#L7","valid_from":1735689600000,"label":"A"}
+{"id":"A-06","text":"检索时先用 Intl.Segmenter 分词再写入 FTS5，因为 unicode61 不切分中文，整句会变成一个 token，中文短查询将无法命中。","source_kind":"note","source_ref":"f:notes.md#L8","valid_from":1735689600000,"label":"A"}
+{"id":"A-07","text":"迁移前先把旧库只读打开并核对行数，迁移后保留原库 30 天；确认召回质量不降之后再删除旧文件，避免不可逆的数据损失。","source_kind":"note","source_ref":"f:notes.md#L9","valid_from":1735689600000,"label":"A"}
+{"id":"A-08","text":"当 WAL 超过 4 MB 时先执行 checkpoint 再继续写入，否则长事务会放大回滚日志并拖慢读取；必要时在低峰期手动 truncate。","source_kind":"note","source_ref":"f:notes.md#L10","valid_from":1735689600000,"label":"A"}
+{"id":"A-09","text":"部署到 staging 前先运行 node scripts/apply-migration.sh，确认迁移输出没有错误再继续；失败时不要跳过检查，直接回退。","source_kind":"note","source_ref":"f:notes.md#L11","valid_from":1735689600000,"label":"A"}
+{"id":"A-10","text":"回滚时先还原备份，再重启服务，最后核对健康检查结果并记录时间；确认无异常后再恢复流量，不要提前放开入口。","source_kind":"note","source_ref":"f:notes.md#L12","valid_from":1735689600000,"label":"A"}
+{"id":"A-11","text":"隐私闸门在残留命中时会中止整个导出流程，并把命中字段写入清单供复核；不要用警告代替丢弃，否则泄露会进入训练集。","source_kind":"note","source_ref":"f:notes.md#L13","valid_from":1735689600000,"label":"A"}
+{"id":"A-12","text":"评测污染检查使用字符十三元组重叠判定，任一共享元组即丢弃整行样本；不要只标记，因为标记过的样本仍会被训练管道读到。","source_kind":"note","source_ref":"f:notes.md#L14","valid_from":1735689600000,"label":"A"}
+{"id":"A-13","text":"数据集按 id 哈希固定划分训练集与验证集，同一份输入永远得到同一划分；因此修改种子必须重新导出全部文件并更新哈希。","source_kind":"note","source_ref":"f:notes.md#L15","valid_from":1735689600000,"label":"A"}
+{"id":"A-14","text":"问句与断言要分开存储：问句进入 utterance，断言才进入 fact；如果把问题当事实，召回会把用户的问题当成结论再次回答。","source_kind":"note","source_ref":"f:notes.md#L16","valid_from":1735689600000,"label":"A"}
+{"id":"A-15","text":"写路径按 (subject,predicate) 做双时态版本化，同一时刻至多一个 active 版本；更新时关闭旧行而不是覆盖，以保留可审计历史。","source_kind":"note","source_ref":"f:notes.md#L17","valid_from":1735689600000,"label":"A"}
+{"id":"A-16","text":"注入预算必须硬约束：常驻画像不超过 200 token，工具召回不超过 400 token，触发卡不超过 3 张；超预算时按优先级降级而不是截断句子。","source_kind":"note","source_ref":"f:notes.md#L18","valid_from":1735689600000,"label":"A"}
+{"id":"A-17","text":"删除会话必须级联删除 observation、utterance、episode 与 fact；只删 session_meta 会留下可被召回的孤儿行，属于隐私缺陷。","source_kind":"note","source_ref":"f:notes.md#L19","valid_from":1735689600000,"label":"A"}
+{"id":"A-18","text":"当同一 subject/predicate 出现冲突值时，保留置信度高且来源可解析的一行，另一行标 contested；不要静默丢弃，因为历史查询需要它。","source_kind":"note","source_ref":"f:notes.md#L20","valid_from":1735689600000,"label":"A"}
+{"id":"A-19","text":"备份使用 VACUUM INTO 生成单文件快照，比复制 WAL 更安全；恢复前先校验 integrity_check，再替换线上库文件。","source_kind":"note","source_ref":"f:notes.md#L21","valid_from":1735689600000,"label":"A"}
+{"id":"A-20","text":"规则分类器只在本地跑确定性正则，不调用在线模型；因此同一文本在任何机器上得到相同档位，测试可以逐条断言。","source_kind":"note","source_ref":"f:notes.md#L22","valid_from":1735689600000,"label":"A"}
+{"id":"A-21","text":"Brief 只收录质量 A/B 且来源可解析的行，C 档索引标题留在 Reference；不要把标题塞进交接包，否则上任者读到的是目录不是经验。","source_kind":"note","source_ref":"f:notes.md#L23","valid_from":1735689600000,"label":"A"}
+{"id":"A-22","text":"近重去重按五元组 Jaccard 计算，阈值取 0.8；低于阈值仍可能是改写，所以导出后还要抽样人工复核并记录抽样比例。","source_kind":"note","source_ref":"f:notes.md#L24","valid_from":1735689600000,"label":"A"}
+{"id":"A-23","text":"训练集默认只导出 role=user 或 tool 的行，assistant 输出需要显式开关；因为模型自产且无验证的文本会造成递归退化。","source_kind":"note","source_ref":"f:notes.md#L25","valid_from":1735689600000,"label":"A"}
+{"id":"A-24","text":"配额阶段只做上限裁剪，不做补足；当只有 authored 数据时不要按比例硬砍，否则会把仅有的真实笔记删到无法使用。","source_kind":"note","source_ref":"f:notes.md#L26","valid_from":1735689600000,"label":"A"}
+{"id":"A-25","text":"面板只展示 eligible 统计，不冒充导出行数；去重、隐私与配额发生在导出阶段，两者口径不同必须在界面上写清楚。","source_kind":"note","source_ref":"f:notes.md#L27","valid_from":1735689600000,"label":"A"}
+{"id":"B-01","text":"另：确认 `$DSH_HOME/.dsh-flywheel/import-stack.md` 若已存在，重跑会**覆盖**它；需要保留旧快照先复制。","source_kind":"doc","source_ref":"f:docs/MIGRATION.md#L10","valid_from":1735689600000,"label":"B"}
+{"id":"B-02","text":"核对：`stackRows` 应为 **503**；`procedures` 本次为 **5**（取决于 notes 的 playbook 行）；`imported=0` 且 `factsBefore==factsAfter`。","source_kind":"doc","source_ref":"f:docs/MIGRATION.md#L11","valid_from":1735689600000,"label":"B"}
+{"id":"B-03","text":"再次执行应为 `imported=0 skipped=503`（幂等）。若 `imported` 不足 503，先不要停用 stack，查 §7 常见问题。","source_kind":"doc","source_ref":"f:docs/MIGRATION.md#L12","valid_from":1735689600000,"label":"B"}
+{"id":"B-04","text":"应命中 `[doc]` 卡，带 `source_ref`（`f:…import-stack.md#L…`）与 trust `T2`。","source_kind":"doc","source_ref":"f:docs/MIGRATION.md#L13","valid_from":1735689600000,"label":"B"}
+{"id":"B-05","text":"`checkStackConflict` 的语义是**信息性**的：`ok:true` 但带 `conflict:true` 表示\"stack 仍启用，flywheel 必须 resident=off\"。判据是 profile 文本里有 `id: stack` 且**没有**紧跟在 `name: '@local/dsh-stack'` 后的 `disabled: true`。","source_kind":"doc","source_ref":"f:docs/MIGRATION.md#L14","valid_from":1735689600000,"label":"B"}
+{"id":"B-06","text":"两种方式都要：`dsh --profile web --dump-config` 仍含 `id: flywheel` 且计数=1；改完在用户确认后重启服务（RELEASE §3）。","source_kind":"doc","source_ref":"f:docs/MIGRATION.md#L15","valid_from":1735689600000,"label":"B"}
+{"id":"B-07","text":"全部通过后（可选）：`/flywheel set recall.resident.enabled true` → 重启一次让配置生效 → 执行一次 `eval/MANUAL.md` 的 14 项面板验收（面板最终确认仍需要人）。T9.6 起默认不注入，交接内容改用 `/flywheel brief` 拉取。","source_kind":"doc","source_ref":"f:docs/MIGRATION.md#L16","valid_from":1735689600000,"label":"B"}
+{"id":"B-08","text":"插件已经注册在本机 `web` profile；换机器/重装时照下面做。**任何 profile 改动前先备份**，本机既有备份命名 `*.bak-flywheel`。","source_kind":"doc","source_ref":"f:docs/OPERATIONS.md#L17","valid_from":1735689600000,"label":"B"}
+{"id":"B-09","text":"`root` 是相对 `$DSH_HOME` 的路径 → 线上库为 `$DSH_HOME/.dsh-flywheel/flywheel.db`；改成绝对路径则以其为准。","source_kind":"doc","source_ref":"f:docs/OPERATIONS.md#L18","valid_from":1735689600000,"label":"B"}
+{"id":"B-10","text":"退出码：`0` = 5/5 绿；`1` = 有失败项。最后一行是 `5/5 green` 或 `<n> check(s) failed`。","source_kind":"doc","source_ref":"f:docs/OPERATIONS.md#L19","valid_from":1735689600000,"label":"B"}
+{"id":"B-11","text":"`/flywheel doctor` 是同一套逻辑的进程内版本（在已挂载的服务里执行，检查的是服务正在用的库路径）。","source_kind":"doc","source_ref":"f:docs/OPERATIONS.md#L20","valid_from":1735689600000,"label":"B"}
+{"id":"B-12","text":"等价于 `VACUUM INTO`：单文件、一致快照、可在服务运行时执行，不阻塞采集。","source_kind":"doc","source_ref":"f:docs/OPERATIONS.md#L21","valid_from":1735689600000,"label":"B"}
+{"id":"B-13","text":"期望 `{ quick_check: 'ok' }` 与 `user_version: 3`。","source_kind":"doc","source_ref":"f:docs/OPERATIONS.md#L22","valid_from":1735689600000,"label":"B"}
+{"id":"B-14","text":"purge 后如需回收磁盘，执行 `VACUUM`（API：`maintenance.vacuum(db)`）；`purge --all` 不会自动 VACUUM。","source_kind":"doc","source_ref":"f:docs/OPERATIONS.md#L23","valid_from":1735689600000,"label":"B"}
+{"id":"B-15","text":"磁盘水位 < 1 GB 时 doctor 会 FAIL；先删旧 `backup-*.db` 与导出文件，再考虑 purge。","source_kind":"doc","source_ref":"f:docs/OPERATIONS.md#L24","valid_from":1735689600000,"label":"B"}
+{"id":"B-16","text":"见 [MIGRATION.md](MIGRATION.md) §8：恢复 profile 的 stack 行、恢复 flywheel 备份前状态、确认无 flywheel 注入后方可删除/停用 flywheel 行。","source_kind":"doc","source_ref":"f:docs/OPERATIONS.md#L25","valid_from":1735689600000,"label":"B"}
+{"id":"B-17","text":"按 [OPERATIONS.md](OPERATIONS.md) §1 的备份 → `link:` 依赖 → insert 行 → `pnpm install` → `dump-config` 验证。","source_kind":"doc","source_ref":"f:docs/RELEASE.md#L26","valid_from":1735689600000,"label":"B"}
+{"id":"B-18","text":"数据层说明：v3 库被旧代码打开会 `schema_too_new` 降级为 no-op，不会写坏；要回到旧库只能恢复升级前的备份（会丢升级后的事件）。","source_kind":"doc","source_ref":"f:docs/RELEASE.md#L27","valid_from":1735689600000,"label":"B"}
+{"id":"B-19","text":"目的：在**不碰线上 3080** 的前提下，验证\"服务启动 → 插件 apply → DB 创建/迁移 → 客户端 bundle 由服务端编出并返回 200\"整条链路。","source_kind":"doc","source_ref":"f:docs/RELEASE.md#L28","valid_from":1735689600000,"label":"B"}
+{"id":"B-20","text":"**演练中发现并修复的真实 bug**：首次启动时 Cordis 报 `cannot set property \"flywheel\" without provide`——插件在 `apply()` 末尾直接写 `ctx.flywheel = …`，而 Cordis 要求先声明 provision。修复：改为 `ctx.provide('flywheel', api)`（stub ctx 无 `provide` 时回落到普通赋值，保住测试替身），见 `plugin/index.js` 末尾。修复后二次启动干净，`node test/run.mjs --all` **277/277**。","source_kind":"doc","source_ref":"f:docs/RELEASE.md#L29","valid_from":1735689600000,"label":"B"}
+{"id":"B-21","text":"浏览器侧：右栏出现「记忆飞轮 / Flywheel」，7 个视图（概览/Brief/Dataset/画像/检索/最近召回/设置）可切换，概览无报错。完整 14 项见 `eval/MANUAL.md`。","source_kind":"doc","source_ref":"f:docs/RELEASE.md#L30","valid_from":1735689600000,"label":"B"}
+{"id":"B-22","text":"Flywheel 是 DSH 的本地记忆插件：把会话、文档、手工笔记沉淀成一个本机 SQLite 库，再向两个**不同用途**的方向输出。","source_kind":"doc","source_ref":"f:docs/USER-MANUAL.md#L31","valid_from":1735689600000,"label":"B"}
+{"id":"B-23","text":"应看到 5 项全 PASS：sqlite+FTS5、数据目录可写、会话日志可读、dsh-stack 未启用、数据库版本。","source_kind":"doc","source_ref":"f:docs/USER-MANUAL.md#L32","valid_from":1735689600000,"label":"B"}
+{"id":"B-24","text":"面板读取的是工作区快照 `<工作区>/.dsh-flywheel/panel.json`；数据是**命令驱动**的，重启后建议先敲一次 `/flywheel panel` 或 `/flywheel brief` 再刷新。","source_kind":"doc","source_ref":"f:docs/USER-MANUAL.md#L33","valid_from":1735689600000,"label":"B"}
+{"id":"B-25","text":"应看到：`note → fact … → notes.md:L<n>`，并在 `.dsh-flywheel/last-capture.json` 留审校记录。","source_kind":"doc","source_ref":"f:docs/USER-MANUAL.md#L34","valid_from":1735689600000,"label":"B"}
+{"id":"C-01","text":"4.3 白模：多人放置 / 按 id 分块上传下载 / 调整","source_kind":"doc","source_ref":"f:import-stack.md#L3","valid_from":1735689600000,"label":"C"}
+{"id":"C-02","text":"6.4 材质与贴图","source_kind":"doc","source_ref":"f:import-stack.md#L4","valid_from":1735689600000,"label":"C"}
+{"id":"C-03","text":"一、工具观察的陈旧重读（29.4 亿，63.6%）","source_kind":"doc","source_ref":"f:import-stack.md#L5","valid_from":1735689600000,"label":"C"}
+{"id":"C-04","text":"轻量工具集收尾：按任务拆分 preset + 更严裁剪","source_kind":"doc","source_ref":"f:import-stack.md#L6","valid_from":1735689600000,"label":"C"}
+{"id":"C-05","text":"4. 文档互斥（两处都写着，读的人只能猜）","source_kind":"doc","source_ref":"f:import-stack.md#L7","valid_from":1735689600000,"label":"C"}
+{"id":"C-06","text":"10. UI / 客户端","source_kind":"doc","source_ref":"f:import-stack.md#L8","valid_from":1735689600000,"label":"C"}
+{"id":"C-07","text":"4. 10 天排期","source_kind":"doc","source_ref":"f:import-stack.md#L9","valid_from":1735689600000,"label":"C"}
+{"id":"C-08","text":"14. 待确认（少量）","source_kind":"doc","source_ref":"f:import-stack.md#L10","valid_from":1735689600000,"label":"C"}
+{"id":"C-09","text":"5.4 确定性与回放","source_kind":"doc","source_ref":"f:import-stack.md#L11","valid_from":1735689600000,"label":"C"}
+{"id":"C-10","text":"5. 非功能需求","source_kind":"doc","source_ref":"f:import-stack.md#L12","valid_from":1735689600000,"label":"C"}
+{"id":"C-11","text":"固定 3 个问题（每周一样，方便对比）","source_kind":"doc","source_ref":"f:import-stack.md#L13","valid_from":1735689600000,"label":"C"}
+{"id":"C-12","text":"真机「手机不在线」修复：自动唤醒 + adb 设备解析","source_kind":"doc","source_ref":"f:import-stack.md#L14","valid_from":1735689600000,"label":"C"}
+{"id":"C-13","text":"DSH 已由 dsh-web.service（systemd 用户单元，MainPID 直挂 systemd）托管…","source_kind":"doc","source_ref":"f:import-stack.md#L15","valid_from":1735689600000,"label":"C"}
+{"id":"C-14","text":"13. AS · 资产","source_kind":"doc","source_ref":"f:import-stack.md#L16","valid_from":1735689600000,"label":"C"}
+{"id":"C-15","text":"2. 你的使用习惯（这才是阈值该依赖的东西）","source_kind":"doc","source_ref":"f:import-stack.md#L17","valid_from":1735689600000,"label":"C"}
+{"id":"C-16","text":"一、Taste Brief（给所有后续会话的必读）","source_kind":"doc","source_ref":"f:import-stack.md#L18","valid_from":1735689600000,"label":"C"}
+{"id":"C-17","text":"10.1 场景编辑器","source_kind":"doc","source_ref":"f:import-stack.md#L19","valid_from":1735689600000,"label":"C"}
+{"id":"C-18","text":"6. 反模式清单","source_kind":"doc","source_ref":"f:import-stack.md#L20","valid_from":1735689600000,"label":"C"}
+{"id":"C-19","text":"v1.0 必须全部通过","source_kind":"doc","source_ref":"f:import-stack.md#L21","valid_from":1735689600000,"label":"C"}
+{"id":"C-20","text":"7. 客户端契约","source_kind":"doc","source_ref":"f:import-stack.md#L22","valid_from":1735689600000,"label":"C"}
+{"id":"C-21","text":"「轻量」预设：砍掉每轮固定工具开销","source_kind":"doc","source_ref":"f:import-stack.md#L23","valid_from":1735689600000,"label":"C"}
+{"id":"C-22","text":"8.2 Schema（v1）","source_kind":"doc","source_ref":"f:import-stack.md#L24","valid_from":1735689600000,"label":"C"}
+{"id":"C-23","text":"9.3 交接四行","source_kind":"doc","source_ref":"f:import-stack.md#L25","valid_from":1735689600000,"label":"C"}
+{"id":"C-24","text":"2. 具体参考项目","source_kind":"doc","source_ref":"f:import-stack.md#L26","valid_from":1735689600000,"label":"C"}
+{"id":"C-25","text":"7. CT · 控制模式","source_kind":"doc","source_ref":"f:import-stack.md#L27","valid_from":1735689600000,"label":"C"}
+{"id":"D-01","text":"","source_kind":"doc","source_ref":"f:junk.md#L1","valid_from":1735689600000,"label":"D"}
+{"id":"D-02","text":"—— ——","source_kind":"doc","source_ref":"f:junk.md#L2","valid_from":1735689600000,"label":"D"}
+{"id":"D-03","text":"TODO","source_kind":"doc","source_ref":"f:junk.md#L3","valid_from":1735689600000,"label":"D"}
+{"id":"D-04","text":"待定","source_kind":"doc","source_ref":"f:junk.md#L4","valid_from":1735689600000,"label":"D"}
+{"id":"D-05","text":"...","source_kind":"doc","source_ref":"f:junk.md#L5","valid_from":1735689600000,"label":"D"}
+{"id":"D-06","text":"n/a","source_kind":"doc","source_ref":"f:junk.md#L6","valid_from":1735689600000,"label":"D"}
+{"id":"D-07","text":"null","source_kind":"doc","source_ref":"f:junk.md#L7","valid_from":1735689600000,"label":"D"}
+{"id":"D-08","text":"xxx","source_kind":"doc","source_ref":"f:junk.md#L8","valid_from":1735689600000,"label":"D"}
+{"id":"D-09","text":"占位","source_kind":"doc","source_ref":"f:junk.md#L9","valid_from":1735689600000,"label":"D"}
+{"id":"D-10","text":"空","source_kind":"doc","source_ref":"f:junk.md#L10","valid_from":1735689600000,"label":"D"}
+{"id":"D-11","text":"···","source_kind":"doc","source_ref":"f:junk.md#L11","valid_from":1735689600000,"label":"D"}
+{"id":"D-12","text":"、、、","source_kind":"doc","source_ref":"f:junk.md#L12","valid_from":1735689600000,"label":"D"}
+{"id":"D-13","text":"---","source_kind":"doc","source_ref":"f:junk.md#L13","valid_from":1735689600000,"label":"D"}
+{"id":"D-14","text":"### ","source_kind":"doc","source_ref":"f:junk.md#L14","valid_from":1735689600000,"label":"D"}
+{"id":"D-15","text":"1. ","source_kind":"doc","source_ref":"f:junk.md#L15","valid_from":1735689600000,"label":"D"}
+{"id":"D-16","text":"（待补）","source_kind":"doc","source_ref":"f:junk.md#L16","valid_from":1735689600000,"label":"D"}
+{"id":"D-17","text":"???","source_kind":"doc","source_ref":"f:junk.md#L17","valid_from":1735689600000,"label":"D"}
+{"id":"D-18","text":"FIXME","source_kind":"doc","source_ref":"f:junk.md#L18","valid_from":1735689600000,"label":"D"}
+{"id":"D-19","text":"TBD","source_kind":"doc","source_ref":"f:junk.md#L19","valid_from":1735689600000,"label":"D"}
+{"id":"D-20","text":"undefined","source_kind":"doc","source_ref":"f:junk.md#L20","valid_from":1735689600000,"label":"D"}
+{"id":"D-21","text":"无","source_kind":"doc","source_ref":"f:junk.md#L21","valid_from":1735689600000,"label":"D"}
+{"id":"D-22","text":"待补充","source_kind":"doc","source_ref":"f:junk.md#L22","valid_from":1735689600000,"label":"D"}
+{"id":"D-23","text":"—","source_kind":"doc","source_ref":"f:junk.md#L23","valid_from":1735689600000,"label":"D"}
+{"id":"D-24","text":"!!!","source_kind":"doc","source_ref":"f:junk.md#L24","valid_from":1735689600000,"label":"D"}
+{"id":"D-25","text":"... ...","source_kind":"doc","source_ref":"f:junk.md#L25","valid_from":1735689600000,"label":"D"}

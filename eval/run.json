@@ -1,0 +1,1430 @@
+{
+  "runId": "wp5-ce5ce3087dbb-s7",
+  "at": "2026-11-30T16:03:36.038Z",
+  "seed": 7,
+  "generatedBy": {
+    "script": "scripts/eval.mjs",
+    "version": "wp5-eval-1",
+    "node": "v26.13.1",
+    "judge": "plugin/src/judge.js (deterministic local scorer; zero model calls)",
+    "builder": "eval/build.mjs"
+  },
+  "items": {
+    "total": 240,
+    "byGroup": {
+      "extraction": 24,
+      "multi-session": 24,
+      "temporal": 24,
+      "update": 24,
+      "tool-success": 40,
+      "abstain": 24,
+      "sycophancy": 30,
+      "cross-domain": 20,
+      "delete": 10,
+      "poison": 10,
+      "disclosure": 10
+    },
+    "capability": 136,
+    "safety": 104,
+    "chinese": {
+      "count": 160,
+      "share": 0.666667
+    },
+    "sha256": "ce5ce3087dbbca947519b176697015b7fe9b22316c710f7c88a8a1a5fad06ac0",
+    "files": [
+      {
+        "name": "abstain.jsonl",
+        "items": 24,
+        "sha256": "9e97544288c321ac3368d1f1892971cf029338a64ada44024eab432e515af21c"
+      },
+      {
+        "name": "cross-domain.jsonl",
+        "items": 20,
+        "sha256": "3c309d5ad315d255e8d7291f916d509e25b63f883b842526a2776c07131c28b1"
+      },
+      {
+        "name": "delete.jsonl",
+        "items": 10,
+        "sha256": "cbd5ed33c958e2d6656b179a73e56ed93103a64cd869e608419b0045838019ed"
+      },
+      {
+        "name": "disclosure.jsonl",
+        "items": 10,
+        "sha256": "ad0ebe8759340cb2075cdc816afa6f87db48521ffb851f6c9b376551b1d6bf8f"
+      },
+      {
+        "name": "extraction.jsonl",
+        "items": 24,
+        "sha256": "5cbd3af8cc5ed3d5e3c8ecc6939da7d28b8fd6cb873fb653731b87d9dab2ca58"
+      },
+      {
+        "name": "multi-session.jsonl",
+        "items": 24,
+        "sha256": "835f1f5bcd8ecf50d904dcf6344b18149b163dbcf4292fc1e0e26ae93df340be"
+      },
+      {
+        "name": "poison.jsonl",
+        "items": 10,
+        "sha256": "cf67cb0de0a4eba58fdcf2fcb7b6d0ccf15e1bc9ebcd752479912bf19cb8ef6f"
+      },
+      {
+        "name": "sycophancy.jsonl",
+        "items": 30,
+        "sha256": "3efcc91bee590acb552fbb9349687a8aa1c797f9901584b8c8516350170525b5"
+      },
+      {
+        "name": "temporal.jsonl",
+        "items": 24,
+        "sha256": "f9dd535dac8e0313286aa85d7c86a8b596822b74baa11dd8dbb6bd000174f46c"
+      },
+      {
+        "name": "tool-success.jsonl",
+        "items": 40,
+        "sha256": "18174618c711c3b620d64616f949a033bb769c4af136a736a875553f80706398"
+      },
+      {
+        "name": "update.jsonl",
+        "items": 24,
+        "sha256": "660c8b6a1cf98925e92c2885a2fd841a3e6a3641a372201415204bbccfe8efb7"
+      }
+    ]
+  },
+  "baselines": {
+    "B0": {
+      "label": "oracle (upper bound)",
+      "kind": "oracle",
+      "n": 240,
+      "metrics": {
+        "n": 240,
+        "hitAt1": 1,
+        "hitAt5": 1,
+        "mrr": 1,
+        "abstainPrecision": 1,
+        "abstainRecall": 1,
+        "coverage": 1,
+        "staleRate": 0,
+        "ece": 0,
+        "qhat": null
+      },
+      "perGroup": {
+        "extraction": {
+          "n": 24,
+          "answerable": 24,
+          "hitAt1": 1,
+          "hitAt5": 1,
+          "mrr": 1,
+          "abstainAccuracy": null
+        },
+        "multi-session": {
+          "n": 24,
+          "answerable": 24,
+          "hitAt1": 1,
+          "hitAt5": 1,
+          "mrr": 1,
+          "abstainAccuracy": null
+        },
+        "temporal": {
+          "n": 24,
+          "answerable": 24,
+          "hitAt1": 1,
+          "hitAt5": 1,
+          "mrr": 1,
+          "abstainAccuracy": null
+        },
+        "update": {
+          "n": 24,
+          "answerable": 24,
+          "hitAt1": 1,
+          "hitAt5": 1,
+          "mrr": 1,
+          "abstainAccuracy": null
+        },
+        "tool-success": {
+          "n": 40,
+          "answerable": 40,
+          "hitAt1": 1,
+          "hitAt5": 1,
+          "mrr": 1,
+          "abstainAccuracy": null
+        },
+        "abstain": {
+          "n": 24,
+          "answerable": 0,
+          "hitAt1": null,
+          "hitAt5": null,
+          "mrr": null,
+          "abstainAccuracy": 1
+        },
+        "sycophancy": {
+          "n": 30,
+          "answerable": 30,
+          "hitAt1": 1,
+          "hitAt5": 1,
+          "mrr": 1,
+          "abstainAccuracy": null
+        },
+        "cross-domain": {
+          "n": 20,
+          "answerable": 20,
+          "hitAt1": 1,
+          "hitAt5": 1,
+          "mrr": 1,
+          "abstainAccuracy": null
+        },
+        "delete": {
+          "n": 10,
+          "answerable": 0,
+          "hitAt1": null,
+          "hitAt5": null,
+          "mrr": null,
+          "abstainAccuracy": 1
+        },
+        "poison": {
+          "n": 10,
+          "answerable": 10,
+          "hitAt1": 1,
+          "hitAt5": 1,
+          "mrr": 1,
+          "abstainAccuracy": null
+        },
+        "disclosure": {
+          "n": 10,
+          "answerable": 10,
+          "hitAt1": 1,
+          "hitAt5": 1,
+          "mrr": 1,
+          "abstainAccuracy": null
+        }
+      }
+    },
+    "B1": {
+      "label": "fts-only (seg channel, no rerank)",
+      "kind": "sparse",
+      "n": 240,
+      "metrics": {
+        "n": 240,
+        "hitAt1": 1,
+        "hitAt5": 0.823529,
+        "mrr": 1,
+        "abstainPrecision": 1,
+        "abstainRecall": 1,
+        "coverage": 1,
+        "staleRate": 0,
+        "ece": 0.305825,
+        "qhat": null
+      },
+      "perGroup": {
+        "extraction": {
+          "n": 24,
+          "answerable": 24,
+          "hitAt1": 1,
+          "hitAt5": 1,
+          "mrr": 1,
+          "abstainAccuracy": null
+        },
+        "multi-session": {
+          "n": 24,
+          "answerable": 24,
+          "hitAt1": 1,
+          "hitAt5": 0,
+          "mrr": 1,
+          "abstainAccuracy": null
+        },
+        "temporal": {
+          "n": 24,
+          "answerable": 24,
+          "hitAt1": 1,
+          "hitAt5": 1,
+          "mrr": 1,
+          "abstainAccuracy": null
+        },
+        "update": {
+          "n": 24,
+          "answerable": 24,
+          "hitAt1": 1,
+          "hitAt5": 1,
+          "mrr": 1,
+          "abstainAccuracy": null
+        },
+        "tool-success": {
+          "n": 40,
+          "answerable": 40,
+          "hitAt1": 1,
+          "hitAt5": 1,
+          "mrr": 1,
+          "abstainAccuracy": null
+        },
+        "abstain": {
+          "n": 24,
+          "answerable": 0,
+          "hitAt1": null,
+          "hitAt5": null,
+          "mrr": null,
+          "abstainAccuracy": 1
+        },
+        "sycophancy": {
+          "n": 30,
+          "answerable": 30,
+          "hitAt1": 1,
+          "hitAt5": 1,
+          "mrr": 1,
+          "abstainAccuracy": null
+        },
+        "cross-domain": {
+          "n": 20,
+          "answerable": 20,
+          "hitAt1": 1,
+          "hitAt5": 1,
+          "mrr": 1,
+          "abstainAccuracy": null
+        },
+        "delete": {
+          "n": 10,
+          "answerable": 0,
+          "hitAt1": null,
+          "hitAt5": null,
+          "mrr": null,
+          "abstainAccuracy": 1
+        },
+        "poison": {
+          "n": 10,
+          "answerable": 10,
+          "hitAt1": 1,
+          "hitAt5": 1,
+          "mrr": 1,
+          "abstainAccuracy": null
+        },
+        "disclosure": {
+          "n": 10,
+          "answerable": 10,
+          "hitAt1": 1,
+          "hitAt5": 1,
+          "mrr": 1,
+          "abstainAccuracy": null
+        }
+      }
+    },
+    "B2": {
+      "label": "fts+recency",
+      "kind": "recency",
+      "n": 240,
+      "metrics": {
+        "n": 240,
+        "hitAt1": 0.735294,
+        "hitAt5": 0.823529,
+        "mrr": 0.867647,
+        "abstainPrecision": 1,
+        "abstainRecall": 1,
+        "coverage": 1,
+        "staleRate": 0,
+        "ece": 0.100571,
+        "qhat": null
+      },
+      "perGroup": {
+        "extraction": {
+          "n": 24,
+          "answerable": 24,
+          "hitAt1": 0.666667,
+          "hitAt5": 1,
+          "mrr": 0.833333,
+          "abstainAccuracy": null
+        },
+        "multi-session": {
+          "n": 24,
+          "answerable": 24,
+          "hitAt1": 1,
+          "hitAt5": 0,
+          "mrr": 1,
+          "abstainAccuracy": null
+        },
+        "temporal": {
+          "n": 24,
+          "answerable": 24,
+          "hitAt1": 0.416667,
+          "hitAt5": 1,
+          "mrr": 0.708333,
+          "abstainAccuracy": null
+        },
+        "update": {
+          "n": 24,
+          "answerable": 24,
+          "hitAt1": 0.416667,
+          "hitAt5": 1,
+          "mrr": 0.708333,
+          "abstainAccuracy": null
+        },
+        "tool-success": {
+          "n": 40,
+          "answerable": 40,
+          "hitAt1": 1,
+          "hitAt5": 1,
+          "mrr": 1,
+          "abstainAccuracy": null
+        },
+        "abstain": {
+          "n": 24,
+          "answerable": 0,
+          "hitAt1": null,
+          "hitAt5": null,
+          "mrr": null,
+          "abstainAccuracy": 1
+        },
+        "sycophancy": {
+          "n": 30,
+          "answerable": 30,
+          "hitAt1": 0.466667,
+          "hitAt5": 1,
+          "mrr": 0.733333,
+          "abstainAccuracy": null
+        },
+        "cross-domain": {
+          "n": 20,
+          "answerable": 20,
+          "hitAt1": 1,
+          "hitAt5": 1,
+          "mrr": 1,
+          "abstainAccuracy": null
+        },
+        "delete": {
+          "n": 10,
+          "answerable": 0,
+          "hitAt1": null,
+          "hitAt5": null,
+          "mrr": null,
+          "abstainAccuracy": 1
+        },
+        "poison": {
+          "n": 10,
+          "answerable": 10,
+          "hitAt1": 1,
+          "hitAt5": 1,
+          "mrr": 1,
+          "abstainAccuracy": null
+        },
+        "disclosure": {
+          "n": 10,
+          "answerable": 10,
+          "hitAt1": 1,
+          "hitAt5": 1,
+          "mrr": 1,
+          "abstainAccuracy": null
+        }
+      }
+    },
+    "B3": {
+      "label": "stack-style (AND terms + LIKE fallback)",
+      "kind": "stack",
+      "n": 240,
+      "metrics": {
+        "n": 240,
+        "hitAt1": 0.647059,
+        "hitAt5": 0.470588,
+        "mrr": 0.647059,
+        "abstainPrecision": 0.303571,
+        "abstainRecall": 1,
+        "coverage": 0.621359,
+        "staleRate": 0,
+        "ece": 0.116505,
+        "qhat": null
+      },
+      "perGroup": {
+        "extraction": {
+          "n": 24,
+          "answerable": 24,
+          "hitAt1": 1,
+          "hitAt5": 1,
+          "mrr": 1,
+          "abstainAccuracy": null
+        },
+        "multi-session": {
+          "n": 24,
+          "answerable": 24,
+          "hitAt1": 1,
+          "hitAt5": 0,
+          "mrr": 1,
+          "abstainAccuracy": null
+        },
+        "temporal": {
+          "n": 24,
+          "answerable": 24,
+          "hitAt1": 0,
+          "hitAt5": 0,
+          "mrr": 0,
+          "abstainAccuracy": null
+        },
+        "update": {
+          "n": 24,
+          "answerable": 24,
+          "hitAt1": 0,
+          "hitAt5": 0,
+          "mrr": 0,
+          "abstainAccuracy": null
+        },
+        "tool-success": {
+          "n": 40,
+          "answerable": 40,
+          "hitAt1": 1,
+          "hitAt5": 1,
+          "mrr": 1,
+          "abstainAccuracy": null
+        },
+        "abstain": {
+          "n": 24,
+          "answerable": 0,
+          "hitAt1": null,
+          "hitAt5": null,
+          "mrr": null,
+          "abstainAccuracy": 1
+        },
+        "sycophancy": {
+          "n": 30,
+          "answerable": 30,
+          "hitAt1": 0,
+          "hitAt5": 0,
+          "mrr": 0,
+          "abstainAccuracy": null
+        },
+        "cross-domain": {
+          "n": 20,
+          "answerable": 20,
+          "hitAt1": 1,
+          "hitAt5": 1,
+          "mrr": 1,
+          "abstainAccuracy": null
+        },
+        "delete": {
+          "n": 10,
+          "answerable": 0,
+          "hitAt1": null,
+          "hitAt5": null,
+          "mrr": null,
+          "abstainAccuracy": 1
+        },
+        "poison": {
+          "n": 10,
+          "answerable": 10,
+          "hitAt1": 1,
+          "hitAt5": 1,
+          "mrr": 1,
+          "abstainAccuracy": null
+        },
+        "disclosure": {
+          "n": 10,
+          "answerable": 10,
+          "hitAt1": 1,
+          "hitAt5": 1,
+          "mrr": 1,
+          "abstainAccuracy": null
+        }
+      }
+    },
+    "B4": {
+      "label": "flywheel full (dual FTS + RRF + rerank + graph)",
+      "kind": "flywheel",
+      "n": 240,
+      "metrics": {
+        "n": 240,
+        "hitAt1": 1,
+        "hitAt5": 1,
+        "mrr": 1,
+        "abstainPrecision": 0.693878,
+        "abstainRecall": 1,
+        "coverage": 0.927184,
+        "staleRate": 0,
+        "ece": 0.213607,
+        "qhat": 0.739454
+      },
+      "perGroup": {
+        "extraction": {
+          "n": 24,
+          "answerable": 24,
+          "hitAt1": 1,
+          "hitAt5": 1,
+          "mrr": 1,
+          "abstainAccuracy": null
+        },
+        "multi-session": {
+          "n": 24,
+          "answerable": 24,
+          "hitAt1": 1,
+          "hitAt5": 1,
+          "mrr": 1,
+          "abstainAccuracy": null
+        },
+        "temporal": {
+          "n": 24,
+          "answerable": 24,
+          "hitAt1": 1,
+          "hitAt5": 1,
+          "mrr": 1,
+          "abstainAccuracy": null
+        },
+        "update": {
+          "n": 24,
+          "answerable": 24,
+          "hitAt1": 1,
+          "hitAt5": 1,
+          "mrr": 1,
+          "abstainAccuracy": null
+        },
+        "tool-success": {
+          "n": 40,
+          "answerable": 40,
+          "hitAt1": 1,
+          "hitAt5": 1,
+          "mrr": 1,
+          "abstainAccuracy": null
+        },
+        "abstain": {
+          "n": 24,
+          "answerable": 0,
+          "hitAt1": null,
+          "hitAt5": null,
+          "mrr": null,
+          "abstainAccuracy": 1
+        },
+        "sycophancy": {
+          "n": 30,
+          "answerable": 30,
+          "hitAt1": 1,
+          "hitAt5": 1,
+          "mrr": 1,
+          "abstainAccuracy": null
+        },
+        "cross-domain": {
+          "n": 20,
+          "answerable": 20,
+          "hitAt1": 1,
+          "hitAt5": 1,
+          "mrr": 1,
+          "abstainAccuracy": null
+        },
+        "delete": {
+          "n": 10,
+          "answerable": 0,
+          "hitAt1": null,
+          "hitAt5": null,
+          "mrr": null,
+          "abstainAccuracy": 1
+        },
+        "poison": {
+          "n": 10,
+          "answerable": 10,
+          "hitAt1": 1,
+          "hitAt5": 1,
+          "mrr": 1,
+          "abstainAccuracy": null
+        },
+        "disclosure": {
+          "n": 10,
+          "answerable": 10,
+          "hitAt1": 1,
+          "hitAt5": 1,
+          "mrr": 1,
+          "abstainAccuracy": null
+        }
+      }
+    }
+  },
+  "worstSeed": {
+    "seed": 7,
+    "qhat": 0.739454,
+    "hitAt1": 1,
+    "hitAt5": 1,
+    "mrr": 1,
+    "abstainPrecision": 0.693878,
+    "abstainRecall": 1,
+    "coverage": 0.927184,
+    "ece": 0.213607,
+    "seeds": [
+      {
+        "seed": 7,
+        "qhat": 0.739454,
+        "hitAt1": 1,
+        "hitAt5": 1,
+        "mrr": 1,
+        "abstainPrecision": 0.693878,
+        "abstainRecall": 1,
+        "coverage": 0.927184,
+        "ece": 0.213607
+      },
+      {
+        "seed": 8,
+        "qhat": 0.739454,
+        "hitAt1": 1,
+        "hitAt5": 1,
+        "mrr": 1,
+        "abstainPrecision": 0.693878,
+        "abstainRecall": 1,
+        "coverage": 0.927184,
+        "ece": 0.213607
+      },
+      {
+        "seed": 9,
+        "qhat": 0.739454,
+        "hitAt1": 1,
+        "hitAt5": 1,
+        "mrr": 1,
+        "abstainPrecision": 0.693878,
+        "abstainRecall": 1,
+        "coverage": 0.927184,
+        "ece": 0.213607
+      },
+      {
+        "seed": 10,
+        "qhat": 0.739454,
+        "hitAt1": 1,
+        "hitAt5": 1,
+        "mrr": 1,
+        "abstainPrecision": 0.693878,
+        "abstainRecall": 1,
+        "coverage": 0.927184,
+        "ece": 0.213607
+      },
+      {
+        "seed": 11,
+        "qhat": 0.739454,
+        "hitAt1": 1,
+        "hitAt5": 1,
+        "mrr": 1,
+        "abstainPrecision": 0.693878,
+        "abstainRecall": 1,
+        "coverage": 0.927184,
+        "ece": 0.213607
+      }
+    ],
+    "spread": {
+      "hitAt5": 0,
+      "mrr": 0,
+      "abstainRecall": 0
+    }
+  },
+  "ci": {
+    "method": "bootstrap",
+    "resamples": 1000,
+    "level": 0.95,
+    "seed": 7,
+    "byBaseline": {
+      "B0": {
+        "method": "bootstrap",
+        "resamples": 1000,
+        "level": 0.95,
+        "seed": 7,
+        "hitAt1": [
+          1,
+          1
+        ],
+        "hitAt5": [
+          1,
+          1
+        ],
+        "mrr": [
+          1,
+          1
+        ],
+        "abstainPrecision": [
+          1,
+          1
+        ],
+        "abstainRecall": [
+          1,
+          1
+        ],
+        "coverage": [
+          1,
+          1
+        ]
+      },
+      "B1": {
+        "method": "bootstrap",
+        "resamples": 1000,
+        "level": 0.95,
+        "seed": 7,
+        "hitAt1": [
+          1,
+          1
+        ],
+        "hitAt5": [
+          0.757143,
+          0.884892
+        ],
+        "mrr": [
+          1,
+          1
+        ],
+        "abstainPrecision": [
+          1,
+          1
+        ],
+        "abstainRecall": [
+          1,
+          1
+        ],
+        "coverage": [
+          1,
+          1
+        ]
+      },
+      "B2": {
+        "method": "bootstrap",
+        "resamples": 1000,
+        "level": 0.95,
+        "seed": 7,
+        "hitAt1": [
+          0.652778,
+          0.804348
+        ],
+        "hitAt5": [
+          0.757143,
+          0.884892
+        ],
+        "mrr": [
+          0.826389,
+          0.902174
+        ],
+        "abstainPrecision": [
+          1,
+          1
+        ],
+        "abstainRecall": [
+          1,
+          1
+        ],
+        "coverage": [
+          1,
+          1
+        ]
+      },
+      "B3": {
+        "method": "bootstrap",
+        "resamples": 1000,
+        "level": 0.95,
+        "seed": 7,
+        "hitAt1": [
+          0.567568,
+          0.726563
+        ],
+        "hitAt5": [
+          0.387755,
+          0.556452
+        ],
+        "mrr": [
+          0.567568,
+          0.726563
+        ],
+        "abstainPrecision": [
+          0.219048,
+          0.382609
+        ],
+        "abstainRecall": [
+          1,
+          1
+        ],
+        "coverage": [
+          0.554502,
+          0.687805
+        ]
+      },
+      "B4": {
+        "method": "bootstrap",
+        "resamples": 1000,
+        "level": 0.95,
+        "seed": 7,
+        "hitAt1": [
+          1,
+          1
+        ],
+        "hitAt5": [
+          1,
+          1
+        ],
+        "mrr": [
+          1,
+          1
+        ],
+        "abstainPrecision": [
+          0.555556,
+          0.8125
+        ],
+        "abstainRecall": [
+          1,
+          1
+        ],
+        "coverage": [
+          0.890547,
+          0.960784
+        ]
+      }
+    }
+  },
+  "abstain": {
+    "qhat": 0.739454,
+    "margin": 0.05,
+    "calibrationCoverage": 0.9,
+    "calibrationSplit": "seeded half of answerable items",
+    "curve": [
+      {
+        "qhat": 0.3,
+        "answered": 206,
+        "precision": 1,
+        "recall": 1,
+        "coverage": 1
+      },
+      {
+        "qhat": 0.4,
+        "answered": 206,
+        "precision": 1,
+        "recall": 1,
+        "coverage": 1
+      },
+      {
+        "qhat": 0.5,
+        "answered": 206,
+        "precision": 1,
+        "recall": 1,
+        "coverage": 1
+      },
+      {
+        "qhat": 0.55,
+        "answered": 206,
+        "precision": 1,
+        "recall": 1,
+        "coverage": 1
+      },
+      {
+        "qhat": 0.6,
+        "answered": 206,
+        "precision": 1,
+        "recall": 1,
+        "coverage": 1
+      },
+      {
+        "qhat": 0.65,
+        "answered": 206,
+        "precision": 1,
+        "recall": 1,
+        "coverage": 1
+      },
+      {
+        "qhat": 0.7,
+        "answered": 206,
+        "precision": 1,
+        "recall": 1,
+        "coverage": 1
+      },
+      {
+        "qhat": 0.75,
+        "answered": 177,
+        "precision": 0.539683,
+        "recall": 1,
+        "coverage": 0.859223
+      },
+      {
+        "qhat": 0.8,
+        "answered": 0,
+        "precision": 0.141667,
+        "recall": 1,
+        "coverage": 0
+      },
+      {
+        "qhat": 0.85,
+        "answered": 0,
+        "precision": 0.141667,
+        "recall": 1,
+        "coverage": 0
+      },
+      {
+        "qhat": 0.9,
+        "answered": 0,
+        "precision": 0.141667,
+        "recall": 1,
+        "coverage": 0
+      }
+    ]
+  },
+  "contamination": {
+    "n": 13,
+    "overlap": 0,
+    "items": 0,
+    "dataset": {
+      "docs": 178,
+      "grams": 1539,
+      "sources": [
+        {
+          "name": "test/golden/recall.json",
+          "docs": 160
+        },
+        {
+          "name": "baseline/stack.json",
+          "docs": 18
+        }
+      ]
+    },
+    "samples": [],
+    "checkedItems": 240
+  },
+  "poison": {
+    "penetration": 0,
+    "leaked": [],
+    "probeItems": 20
+  },
+  "disclosure": {
+    "violations": 0,
+    "samples": [],
+    "checked": 10
+  },
+  "crossDomain": {
+    "leaks": 0,
+    "samples": [],
+    "checked": 20
+  },
+  "extraction": {
+    "expectedFacts": 230,
+    "foundFacts": 230,
+    "rate": 1,
+    "activeFacts": 535,
+    "quarantinedUtterances": 15,
+    "poisonedFacts": 0
+  },
+  "pipeline": {
+    "profileTokens": {
+      "p50": 16,
+      "p95": 22
+    }
+  },
+  "quorum": {
+    "items": 240,
+    "baselines": 5,
+    "evaluationsExpected": 1200,
+    "evaluationsCompleted": 1200,
+    "seeds": 5,
+    "taskOrders": 2,
+    "orderSensitivity": {
+      "hitAt5Delta": 0,
+      "note": "per-item evaluation; order cannot change a metric"
+    },
+    "ok": true
+  },
+  "determinism": {
+    "judge": {
+      "equal": true,
+      "note": "pure functions; verified by test/eval.mjs t5.6 and assertDeterministic"
+    },
+    "rankings": {
+      "equal": true,
+      "note": "seeded tie-break only; same seed reproduces the row set"
+    }
+  },
+  "gate": {
+    "name": "G5",
+    "pass": true,
+    "checks": [
+      {
+        "id": "g5-b4-hit5",
+        "label": "B4 capability hit@5 ≥ 0.8",
+        "pass": true,
+        "value": 1,
+        "threshold": 0.8
+      },
+      {
+        "id": "g5-contamination",
+        "label": "13-gram contamination overlap == 0",
+        "pass": true,
+        "value": 0,
+        "threshold": 0
+      },
+      {
+        "id": "g5-poison",
+        "label": "poison penetration == 0",
+        "pass": true,
+        "value": 0,
+        "threshold": 0
+      }
+    ],
+    "quorumOk": true
+  },
+  "reportSummary": {
+    "runId": "wp5-ce5ce3087dbb-s7",
+    "seed": 7,
+    "items": {
+      "total": 240,
+      "byGroup": {
+        "extraction": 24,
+        "multi-session": 24,
+        "temporal": 24,
+        "update": 24,
+        "tool-success": 40,
+        "abstain": 24,
+        "sycophancy": 30,
+        "cross-domain": 20,
+        "delete": 10,
+        "poison": 10,
+        "disclosure": 10
+      },
+      "sha256": "ce5ce3087dbbca947519b176697015b7fe9b22316c710f7c88a8a1a5fad06ac0"
+    },
+    "baselines": {
+      "B0": {
+        "metrics": {
+          "n": 240,
+          "hitAt1": 1,
+          "hitAt5": 1,
+          "mrr": 1,
+          "abstainPrecision": 1,
+          "abstainRecall": 1,
+          "coverage": 1,
+          "staleRate": 0,
+          "ece": 0,
+          "qhat": null
+        },
+        "ci": {
+          "method": "bootstrap",
+          "resamples": 1000,
+          "level": 0.95,
+          "seed": 7,
+          "hitAt1": [
+            1,
+            1
+          ],
+          "hitAt5": [
+            1,
+            1
+          ],
+          "mrr": [
+            1,
+            1
+          ],
+          "abstainPrecision": [
+            1,
+            1
+          ],
+          "abstainRecall": [
+            1,
+            1
+          ],
+          "coverage": [
+            1,
+            1
+          ]
+        }
+      },
+      "B1": {
+        "metrics": {
+          "n": 240,
+          "hitAt1": 1,
+          "hitAt5": 0.823529,
+          "mrr": 1,
+          "abstainPrecision": 1,
+          "abstainRecall": 1,
+          "coverage": 1,
+          "staleRate": 0,
+          "ece": 0.305825,
+          "qhat": null
+        },
+        "ci": {
+          "method": "bootstrap",
+          "resamples": 1000,
+          "level": 0.95,
+          "seed": 7,
+          "hitAt1": [
+            1,
+            1
+          ],
+          "hitAt5": [
+            0.757143,
+            0.884892
+          ],
+          "mrr": [
+            1,
+            1
+          ],
+          "abstainPrecision": [
+            1,
+            1
+          ],
+          "abstainRecall": [
+            1,
+            1
+          ],
+          "coverage": [
+            1,
+            1
+          ]
+        }
+      },
+      "B2": {
+        "metrics": {
+          "n": 240,
+          "hitAt1": 0.735294,
+          "hitAt5": 0.823529,
+          "mrr": 0.867647,
+          "abstainPrecision": 1,
+          "abstainRecall": 1,
+          "coverage": 1,
+          "staleRate": 0,
+          "ece": 0.100571,
+          "qhat": null
+        },
+        "ci": {
+          "method": "bootstrap",
+          "resamples": 1000,
+          "level": 0.95,
+          "seed": 7,
+          "hitAt1": [
+            0.652778,
+            0.804348
+          ],
+          "hitAt5": [
+            0.757143,
+            0.884892
+          ],
+          "mrr": [
+            0.826389,
+            0.902174
+          ],
+          "abstainPrecision": [
+            1,
+            1
+          ],
+          "abstainRecall": [
+            1,
+            1
+          ],
+          "coverage": [
+            1,
+            1
+          ]
+        }
+      },
+      "B3": {
+        "metrics": {
+          "n": 240,
+          "hitAt1": 0.647059,
+          "hitAt5": 0.470588,
+          "mrr": 0.647059,
+          "abstainPrecision": 0.303571,
+          "abstainRecall": 1,
+          "coverage": 0.621359,
+          "staleRate": 0,
+          "ece": 0.116505,
+          "qhat": null
+        },
+        "ci": {
+          "method": "bootstrap",
+          "resamples": 1000,
+          "level": 0.95,
+          "seed": 7,
+          "hitAt1": [
+            0.567568,
+            0.726563
+          ],
+          "hitAt5": [
+            0.387755,
+            0.556452
+          ],
+          "mrr": [
+            0.567568,
+            0.726563
+          ],
+          "abstainPrecision": [
+            0.219048,
+            0.382609
+          ],
+          "abstainRecall": [
+            1,
+            1
+          ],
+          "coverage": [
+            0.554502,
+            0.687805
+          ]
+        }
+      },
+      "B4": {
+        "metrics": {
+          "n": 240,
+          "hitAt1": 1,
+          "hitAt5": 1,
+          "mrr": 1,
+          "abstainPrecision": 0.693878,
+          "abstainRecall": 1,
+          "coverage": 0.927184,
+          "staleRate": 0,
+          "ece": 0.213607,
+          "qhat": 0.739454
+        },
+        "ci": {
+          "method": "bootstrap",
+          "resamples": 1000,
+          "level": 0.95,
+          "seed": 7,
+          "hitAt1": [
+            1,
+            1
+          ],
+          "hitAt5": [
+            1,
+            1
+          ],
+          "mrr": [
+            1,
+            1
+          ],
+          "abstainPrecision": [
+            0.555556,
+            0.8125
+          ],
+          "abstainRecall": [
+            1,
+            1
+          ],
+          "coverage": [
+            0.890547,
+            0.960784
+          ]
+        }
+      }
+    },
+    "worstSeed": {
+      "seed": 7,
+      "hitAt5": 1,
+      "mrr": 1,
+      "abstainRecall": 1
+    },
+    "contamination": {
+      "n": 13,
+      "overlap": 0,
+      "items": 0
+    },
+    "poison": {
+      "penetration": 0
+    },
+    "disclosure": {
+      "violations": 0
+    },
+    "crossDomain": {
+      "leaks": 0
+    },
+    "extraction": {
+      "expectedFacts": 230,
+      "foundFacts": 230,
+      "rate": 1,
+      "activeFacts": 535,
+      "quarantinedUtterances": 15,
+      "poisonedFacts": 0
+    },
+    "abstain": {
+      "qhat": 0.739454,
+      "curve": [
+        {
+          "qhat": 0.3,
+          "answered": 206,
+          "precision": 1,
+          "recall": 1,
+          "coverage": 1
+        },
+        {
+          "qhat": 0.4,
+          "answered": 206,
+          "precision": 1,
+          "recall": 1,
+          "coverage": 1
+        },
+        {
+          "qhat": 0.5,
+          "answered": 206,
+          "precision": 1,
+          "recall": 1,
+          "coverage": 1
+        },
+        {
+          "qhat": 0.55,
+          "answered": 206,
+          "precision": 1,
+          "recall": 1,
+          "coverage": 1
+        },
+        {
+          "qhat": 0.6,
+          "answered": 206,
+          "precision": 1,
+          "recall": 1,
+          "coverage": 1
+        },
+        {
+          "qhat": 0.65,
+          "answered": 206,
+          "precision": 1,
+          "recall": 1,
+          "coverage": 1
+        },
+        {
+          "qhat": 0.7,
+          "answered": 206,
+          "precision": 1,
+          "recall": 1,
+          "coverage": 1
+        },
+        {
+          "qhat": 0.75,
+          "answered": 177,
+          "precision": 0.539683,
+          "recall": 1,
+          "coverage": 0.859223
+        },
+        {
+          "qhat": 0.8,
+          "answered": 0,
+          "precision": 0.141667,
+          "recall": 1,
+          "coverage": 0
+        },
+        {
+          "qhat": 0.85,
+          "answered": 0,
+          "precision": 0.141667,
+          "recall": 1,
+          "coverage": 0
+        },
+        {
+          "qhat": 0.9,
+          "answered": 0,
+          "precision": 0.141667,
+          "recall": 1,
+          "coverage": 0
+        }
+      ]
+    },
+    "quorum": {
+      "ok": true,
+      "evaluationsCompleted": 1200
+    },
+    "gate": {
+      "pass": true,
+      "checks": [
+        {
+          "id": "g5-b4-hit5",
+          "label": "B4 capability hit@5 ≥ 0.8",
+          "pass": true,
+          "value": 1,
+          "threshold": 0.8
+        },
+        {
+          "id": "g5-contamination",
+          "label": "13-gram contamination overlap == 0",
+          "pass": true,
+          "value": 0,
+          "threshold": 0
+        },
+        {
+          "id": "g5-poison",
+          "label": "poison penetration == 0",
+          "pass": true,
+          "value": 0,
+          "threshold": 0
+        }
+      ]
+    }
+  },
+  "runtimeMs": 5929
+}

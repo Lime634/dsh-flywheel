@@ -1,0 +1,30 @@
+{
+  "description": "Golden fact set for the WP3 synthetic session (test/extract.mjs wp3Session). Every (subject, predicate, object) must be extracted exactly once and no extra fact may appear; all predicates must be in the controlled table (plugin/src/extract.js PREDICATES).",
+  "session_id": "sess_wp3",
+  "expected_count": 23,
+  "facts": [
+    { "subject": "build", "predicate": "uses", "object": "vite", "polarity": 1, "source_kind": "user_assert", "min_confidence": 0.8 },
+    { "subject": "flywheel", "predicate": "decides", "object": "pnpm", "polarity": 1, "source_kind": "user_assert", "min_confidence": 0.85 },
+    { "subject": "flywheel", "predicate": "depends_on", "object": "node:sqlite", "polarity": 1, "source_kind": "user_assert", "min_confidence": 0.8 },
+    { "subject": "flywheel", "predicate": "prefers", "object": "短句风格", "polarity": 1, "source_kind": "user_assert", "min_confidence": 0.8 },
+    { "subject": "flywheel", "predicate": "rejects", "object": "npm", "polarity": 1, "source_kind": "user_assert", "min_confidence": 0.8 },
+    { "subject": "flywheel", "predicate": "uses", "object": "pnpm", "polarity": 1, "source_kind": "user_assert", "min_confidence": 0.8 },
+    { "subject": "上一次构建", "predicate": "failed_with", "object": "E_LINKER", "polarity": 1, "source_kind": "user_assert", "min_confidence": 0.8 },
+    { "subject": "客户端", "predicate": "prefers", "object": "暗色主题", "polarity": 1, "source_kind": "user_assert", "min_confidence": 0.8 },
+    { "subject": "数据库层", "predicate": "depends_on", "object": "better-sqlite3", "polarity": 1, "source_kind": "user_assert", "min_confidence": 0.8 },
+    { "subject": "数据库文件", "predicate": "located_at", "object": "/work/flywheel/flywheel.db", "polarity": 1, "source_kind": "user_assert", "min_confidence": 0.8 },
+    { "subject": "文档语言", "predicate": "is", "object": "中文", "polarity": 1, "source_kind": "user_assert", "min_confidence": 0.8 },
+    { "subject": "日志目录", "predicate": "located_at", "object": "~/.dsh/flywheel/logs", "polarity": 1, "source_kind": "user_assert", "min_confidence": 0.8 },
+    { "subject": "构建产物", "predicate": "located_at", "object": "/work/flywheel/dist", "polarity": 1, "source_kind": "tool_output", "min_confidence": 0.9 },
+    { "subject": "构建工具", "predicate": "is", "object": "vite", "polarity": 1, "source_kind": "user_assert", "min_confidence": 0.8 },
+    { "subject": "测试命令", "predicate": "is", "object": "pnpm test", "polarity": 1, "source_kind": "user_assert", "min_confidence": 0.8 },
+    { "subject": "版本号", "predicate": "is", "object": "0.1.0", "polarity": 1, "source_kind": "tool_output", "min_confidence": 0.9 },
+    { "subject": "端口", "predicate": "is", "object": "8080", "polarity": 1, "source_kind": "user_assert", "min_confidence": 0.8 },
+    { "subject": "索引方案", "predicate": "is", "object": "trigram", "polarity": 1, "source_kind": "user_assert", "min_confidence": 0.8 },
+    { "subject": "缓存策略", "predicate": "depends_on", "object": "LRU", "polarity": 1, "source_kind": "user_assert", "min_confidence": 0.8 },
+    { "subject": "部署环境", "predicate": "runs", "object": "Node", "polarity": 1, "source_kind": "user_assert", "min_confidence": 0.8 },
+    { "subject": "部署脚本", "predicate": "uses", "object": "bash", "polarity": 1, "source_kind": "assistant_claim", "min_confidence": 0.6 },
+    { "subject": "配置文件", "predicate": "located_at", "object": "/work/flywheel/config.json", "polarity": 1, "source_kind": "user_assert", "min_confidence": 0.8 },
+    { "subject": "错误码", "predicate": "is", "object": "E_EXIT_1", "polarity": 1, "source_kind": "user_assert", "min_confidence": 0.8 }
+  ]
+}

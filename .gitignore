@@ -1,0 +1,18 @@
+# local data products — never commit
+.flywheel-*/
+.t9-*/
+.t10-*/
+.dsh-handoff/
+BRIEF.md
+dataset-summary.json
+panel-ledger.json
+notes.md
+settings.json
+last-capture.json
+captures.jsonl
+*.db
+*.db-wal
+*.db-shm
+:memory:
+.dump.out
+.dump.err

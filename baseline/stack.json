@@ -1,0 +1,143 @@
+{
+  "source": "dsh-stack",
+  "dbPath": "/home/lime/文档/deepseek-harness/default-workspace/dsh-workspace/.dsh-stack/memory.db",
+  "rows": 503,
+  "capturedAt": "2026-11-30T14:23:35.550Z",
+  "queries": [
+    {
+      "id": "q01",
+      "q": "重启 web 服务",
+      "lang": "zh",
+      "hits": [
+        {
+          "rank": 1,
+          "id": "b76ca7a60e0e",
+          "kind": "docs",
+          "text": "3. 目录与职责",
+          "reliability": 0.7,
+          "pinned": false,
+          "score": 0
+        },
+        {
+          "rank": 2,
+          "id": "34219854fc37",
+          "kind": "docs",
+          "text": "6. 已知限制",
+          "reliability": 0.7,
+          "pinned": false,
+          "score": 0
+        }
+      ]
+    },
+    {
+      "id": "q02",
+      "q": "记忆库在哪",
+      "lang": "zh",
+      "hits": []
+    },
+    {
+      "id": "q03",
+      "q": "插件怎么安装",
+      "lang": "zh",
+      "hits": []
+    },
+    {
+      "id": "q04",
+      "q": "为什么不用 poetry",
+      "lang": "zh",
+      "hits": []
+    },
+    {
+      "id": "q05",
+      "q": "上次那个编译报错",
+      "lang": "zh",
+      "hits": []
+    },
+    {
+      "id": "q06",
+      "q": "linker error",
+      "lang": "en",
+      "hits": []
+    },
+    {
+      "id": "q07",
+      "q": "pnpm lockfile",
+      "lang": "en",
+      "hits": []
+    },
+    {
+      "id": "q08",
+      "q": "dsh-web.service",
+      "lang": "code",
+      "hits": [
+        {
+          "rank": 1,
+          "id": "0a7685043c25",
+          "kind": "note",
+          "text": "DSH 已由 dsh-web.service（systemd 用户单元，MainPID 直挂 systemd）托管…",
+          "reliability": 1,
+          "pinned": false,
+          "score": -6.4921
+        }
+      ]
+    },
+    {
+      "id": "q09",
+      "q": "重启",
+      "lang": "zh-1char",
+      "hits": [
+        {
+          "rank": 1,
+          "id": "0a7685043c25",
+          "kind": "note",
+          "text": "DSH 已由 dsh-web.service（systemd 用户单元，MainPID 直挂 systemd）托管…",
+          "reliability": 1,
+          "pinned": false,
+          "score": 0
+        },
+        {
+          "rank": 2,
+          "id": "8b054a5010e1",
+          "kind": "change",
+          "text": "服务端自动重启 / serverRev 检测 / watch",
+          "reliability": 0.8,
+          "pinned": false,
+          "score": 0
+        },
+        {
+          "rank": 3,
+          "id": "ea2b6b192723",
+          "kind": "docs",
+          "text": "1. 现在能做什么",
+          "reliability": 0.7,
+          "pinned": false,
+          "score": 0
+        },
+        {
+          "rank": 4,
+          "id": "b76ca7a60e0e",
+          "kind": "docs",
+          "text": "3. 目录与职责",
+          "reliability": 0.7,
+          "pinned": false,
+          "score": 0
+        },
+        {
+          "rank": 5,
+          "id": "291c76644a5d",
+          "kind": "docs",
+          "text": "5. 踩过的坑（别重踩）",
+          "reliability": 0.7,
+          "pinned": false,
+          "score": 0
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "q": "别用 emoji",
+      "lang": "zh",
+      "hits": []
+    }
+  ]
+}

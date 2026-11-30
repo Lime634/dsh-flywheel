@@ -49,6 +49,24 @@
 | 画像 profile | 编译后的常驻注入文本（≤200 token） | `profile_slot` |
 | 策展 curation | 离线的去重、抽取、归并、打分 | 任务队列 |
 
+### 1.5 两种输出：交接包（Brief）与训练集（Dataset）
+
+同一个采集库，**两条不同用途的投影**，不能混为一谈：
+
+| | 交接包 Brief | 训练集 Dataset |
+|---|---|---|
+| 给谁 | 人和**任何** LLM（换模型也能用） | 训练管道（未来本地微调） |
+| 内容 | 名片（身份/技术栈/偏好/禁令）、操作手册（playbook/procedure）、项目状态、来源与日期 | 会话轨迹、偏好对（chosen/rejected）、弃答集、工具成功链、标签 |
+| 形态 | Markdown，≤2k token，可读、可编辑、可版本化 | JSONL + datasheet，机器消费 |
+| 质量要求 | **语义审校**：口语改书面、术语统一、错误纠正、必要时核实 | 去重、PII 过滤、13-gram 与评测集不重叠、provenance 完整 |
+| 产生方式 | 人工写作 `/flywheel note` + 文档索引（authored） | 自动采集 + 离线策展（observed） |
+
+**为什么必须分开**：Brief 是"上任交接"，追求少而准、可审阅；Dataset 是"行为记录"，追求全而干净、可回溯。把 Brief 当训练集会过拟合少数笔记；把 Dataset 当 Brief 会淹没重点、且未审校。
+
+数据层用 `origin` 字段区分：`authored`（人写/审校过的）与 `observed`（会话自动采集）。Brief 只取 authored + 高置信 profile；Dataset 两者都可入，但分别打标，训练配比可调。
+
+命令面：`/flywheel brief` 导出交接包；`/flywheel note` 审校后写入 Brief 源；`/flywheel export` 导出训练集。面板分 Brief / Dataset 两个视图。
+
 ## 2. 文献约束表（论文 → 架构硬约束）
 
 > 用法：实现时凡是与"约束"列冲突的设计，一律改设计，不改约束。
