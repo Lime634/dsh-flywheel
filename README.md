@@ -48,9 +48,8 @@ node test/run.mjs m0             # 只跑骨架
 
 从 [docs/README.md](docs/README.md) 开始。最常看的几篇：
 
-- [使用手册](docs/USER-MANUAL.md) — 命令、面板 7 视图、工作流、排障、14 项验收
+- [使用手册](docs/USER-MANUAL.md) — 命令、面板 7 视图、工作流、排障
 - [架构设计](docs/ARCHITECTURE.md) — 公理、数据模型、模块契约、安全、评测
-- [路线图与任务书](docs/WBS.md) — 8 个 WP、55 个任务；[T10 数据质量](docs/WBS-T10.md)
 - [隐私说明](docs/privacy.md) — 数据去哪了、怎么删、怎么查
 
 ## 质量与测试
@@ -60,6 +59,10 @@ node test/run.mjs --all     # 全部
 node test/run.mjs ui        # 面板契约
 node test/run.mjs t10.1     # 单套件
 ```
+
+## 规划
+
+详细 WBS、验收清单与测试过程记录属于内部工件，不随仓库发布；变更历史见 [CHANGELOG.md](CHANGELOG.md)，后续方向在 issue 中讨论。
 
 ## 许可
 

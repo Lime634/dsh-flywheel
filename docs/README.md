@@ -18,7 +18,6 @@
 | [OPERATIONS.md](OPERATIONS.md) | 运维：部署、备份、恢复、故障排查 |
 | [MIGRATION.md](MIGRATION.md) | 从 dsh-stack 迁移到 Flywheel |
 | [RELEASE.md](RELEASE.md) | 发布与回滚清单 |
-| [EVAL-MANUAL.md](EVAL-MANUAL.md) | 评测执行手册（14 项验收原文） |
 
 ## 参考（Reference）
 
@@ -26,14 +25,10 @@
 |---|---|
 | [panel-data.md](panel-data.md) | 面板数据契约（Host ↔ Client），字段与版本 |
 | [BENCHMARKS.md](BENCHMARKS.md) | 基准方法与可复现结果 |
-| [EVAL-REPORT.md](EVAL-REPORT.md) | 最近一次评测报告（生成物，作为基线） |
 
-## 规划（Planning）
+## 内部工件
 
-| 文档 | 内容 |
-|---|---|
-| [WBS.md](WBS.md) | 8 个 WP、55 个任务：依赖、工时、DoD、质量门、排期 |
-| [WBS-T10.md](WBS-T10.md) | T10 数据质量三态：文献依据、算法、任务与 G10 门禁 |
+WBS、验收清单、评测报告与测试过程记录属于规划/过程文档，不随公开仓库发布；需要时在本地归档中查阅。
 
 ## 约定
 
