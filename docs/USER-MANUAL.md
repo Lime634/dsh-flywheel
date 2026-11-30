@@ -97,6 +97,8 @@ Flywheel 是 DSH 的本地记忆插件：把会话、文档、手工笔记沉淀
 | `purge --session <id>` / `--all` | 级联删除 | 0 | 不可逆，先 backup |
 | `eval` | 跑内置评测 | 0 | 见 `eval/` |
 
+另有独立命令 `/restart`（不带 `flywheel` 前缀）：通过 systemd 在 2 秒后重启 `dsh-web`，零模型调用。工具进程会随服务一起退出，所以重启必须交给 systemd manager，不能从工具调用里直接 `systemctl restart`。
+
 设置键（`set` 可用）：
 
 | 键 | 默认 | 含义 |
