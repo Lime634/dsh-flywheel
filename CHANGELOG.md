@@ -3,6 +3,12 @@
 本文件格式遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，
 版本号遵循 [Semantic Versioning](https://semver.org/lang/zh-CN/)。
 
+## [0.3.1] - 2026-12-01
+
+### Removed
+
+- `/restart` 拆分为独立插件 [`dsh-restart-cmd`](https://github.com/Lime634/dsh-restart-cmd)（v0.1.0）；飞轮只保留记忆相关命令，重启逻辑与安装方式见该仓库。
+
 ## [0.3.0] - 2026-12-01
 
 ### Added

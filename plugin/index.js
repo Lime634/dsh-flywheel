@@ -8,7 +8,6 @@
  * no-op and the agent loop is untouched. Capture handlers never throw.
  */
 
-import { execFileSync } from 'node:child_process'
 import { randomUUID } from 'node:crypto'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { homedir } from 'node:os'
@@ -735,38 +734,6 @@ export function apply(ctx, config = {}) {
         },
       }),
       'flywheel: /flywheel command',
-    )
-
-    // `/restart` — human-only. The restart is queued through systemd so it does
-    // not depend on this process surviving: the manager owns the job.
-    ctx.effect(
-      () => ctx.commands.register({
-        name: 'restart',
-        description: '通过 systemd 重启 DSH web 服务（2 秒后执行，零 token）',
-        handler: () => {
-          try {
-            execFileSync(
-              'systemd-run',
-              [
-                '--user',
-                '--collect',
-                '--unit',
-                `dsh-manual-${Date.now()}`,
-                '--on-active=2',
-                '/bin/systemctl',
-                '--user',
-                'restart',
-                'dsh-web',
-              ],
-              { timeout: 5000, stdio: 'ignore' },
-            )
-            return { kind: 'success', text: '2 秒后重启 dsh-web，窗口会掉线再自动回来。' }
-          } catch (error) {
-            return { kind: 'error', text: `重启失败：${error?.message ?? error}` }
-          }
-        },
-      }),
-      'flywheel: /restart command',
     )
   }
 
