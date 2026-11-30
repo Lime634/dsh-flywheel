@@ -29,7 +29,13 @@ node test/run.mjs --all          # 391 项
 node test/run.mjs m0             # 只跑骨架
 ```
 
-挂载到 DSH：把 `plugin/` 放进 profile 插件目录，参考 `plugin/cordis.patch.yml`。详细步骤见 [docs/USER-MANUAL.md](docs/USER-MANUAL.md)。
+挂载到 DSH：
+
+```bash
+dsh plugin --profile web add dsh-flywheel
+```
+
+安装后重启 DSH Web。开发时可改用 `link:` 指向本仓库 `plugin/`。详细步骤见 [docs/USER-MANUAL.md](docs/USER-MANUAL.md)。
 
 ## 仓库结构
 

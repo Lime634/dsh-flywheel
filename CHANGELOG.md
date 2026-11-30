@@ -5,6 +5,11 @@
 
 ## [0.3.1] - 2026-12-01
 
+### Changed
+
+- npm 包名改为 `dsh-flywheel`，发布到 npm（`dsh plugin --profile web add dsh-flywheel`）；仓库内 `@local/dsh-flywheel` 引用同步更新
+- 增加 `plugin/README.md`、`plugin/LICENSE` 与 npm 元数据（license、repository、keywords）
+
 ### Removed
 
 - `/restart` 拆分为独立插件 [`dsh-restart-cmd`](https://github.com/Lime634/dsh-restart-cmd)（v0.1.0）；飞轮只保留记忆相关命令，重启逻辑与安装方式见该仓库。
