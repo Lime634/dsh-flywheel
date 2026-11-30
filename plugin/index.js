@@ -699,7 +699,7 @@ export function apply(ctx, config = {}) {
       recent: db.all(
         `SELECT id, substr(object, 1, 240) AS text, trust, source_kind, origin, quality, role, source_ref, valid_from
            FROM fact WHERE status = 'active' AND valid_to IS NULL
-          ORDER BY valid_from DESC LIMIT 20`,
+          ORDER BY valid_from DESC`,
       ),
       brief,
       dataset,

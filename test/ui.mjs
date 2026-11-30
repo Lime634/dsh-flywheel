@@ -1327,7 +1327,7 @@ async function checkCrossCutting(t) {
   t.includes(docs, '只读', 'contract states the Remote is read-only')
 
   // T9.4 wiring: both outputs render and the item actions are documented exactly.
-  for (const needle of ['brief.markdown', 'dataset.by_origin.authored', 'items.map', 'actionCommand', 'confirmPromptKey', 'runAction']) {
+  for (const needle of ['brief.markdown', 'dataset.by_origin.authored', 'visible.map', 'actionCommand', 'confirmPromptKey', 'runAction']) {
     t.includes(loaded.source, needle, `renders/wires ${needle}`)
   }
   for (const needle of ['/flywheel forget <id>', '/flywheel restore <id>', '/flywheel edit <id>']) {

@@ -138,6 +138,8 @@ window.__ModuleLoader__.load({
       datasetVal: 'val',
       datasetEligibleNote: 'eligible = quality A/B 且 role user/tool 且 live；不是导出行数（去重/PII/配额在导出时处理）。',
       datasetItems: '条目',
+      loadMore: '加载更多',
+      loadAll: '全部',
       datasetItemsEmpty: '没有可展示的条目。',
       datasetEmpty: '还没有训练集投影。运行 /flywheel export 或 /flywheel dataset 生成快照。',
       datasetOriginNote: 'authored 与 observed 分开统计；Brief 只取 quality A/B 且 authored，Dataset 默认只导出 quality A/B。',
@@ -279,6 +281,8 @@ window.__ModuleLoader__.load({
       datasetVal: 'val',
       datasetEligibleNote: 'eligible = quality A/B AND role user/tool AND live; not the exported row count (dedupe/PII/quota happen at export time).',
       datasetItems: 'Items',
+      loadMore: 'Load more',
+      loadAll: 'All',
       datasetItemsEmpty: 'No item to show.',
       datasetEmpty: 'No dataset projection yet. Run /flywheel export or /flywheel dataset to project it.',
       datasetOriginNote: 'authored and observed are counted separately; Brief keeps quality A/B authored only, Dataset exports quality A/B by default.',
@@ -1409,9 +1413,20 @@ window.__ModuleLoader__.load({
       )
     }
 
+    function Pager({ t, shown, total, onMore, onAll }) {
+      if (shown >= total) return null
+      return h('div', { style: { padding: '0 14px 14px', display: 'flex', alignItems: 'center', gap: 8 } },
+        h('button', { type: 'button', onClick: onMore, style: chipBase }, `${t('loadMore')} (${shown}/${total})`),
+        h('button', { type: 'button', onClick: onAll, style: chipBase }, t('loadAll')),
+      )
+    }
+
     function DatasetView({ t, data, runAction, expanded, setExpanded, sessionId, onOpenSource, qualityFilter, setQualityFilter }) {
       const { dataset, items } = data.panel
       const shown = filterByQuality(items, qualityFilter)
+      const [limit, setLimit] = useState(50)
+      useEffect(() => { setLimit(50) }, [qualityFilter])
+      const visible = shown.slice(0, limit)
       const summaryRows = [
         [t('datasetCandidates'), String(dataset.candidates)],
         [t('datasetRows'), String(dataset.eligible)],
@@ -1517,15 +1532,24 @@ window.__ModuleLoader__.load({
           ? h('div', { style: { padding: '0 14px 18px', ...mutedSmall, lineHeight: 1.7 } }, t('datasetItemsEmpty'))
           : shown.length === 0
             ? h('div', { style: { padding: '0 14px 18px', ...mutedSmall, lineHeight: 1.7 } }, t('qualityFilterEmpty'))
-            : shown.map((item) => h(MemoryRow, {
-              key: item.id,
-              item,
-              t,
-              expanded: expanded === item.id,
-              onToggle: (id) => setExpanded(expanded === id ? '' : id),
-              onOpenSource,
-              runAction,
-            })),
+            : h('div', null,
+              ...visible.map((item) => h(MemoryRow, {
+                key: item.id,
+                item,
+                t,
+                expanded: expanded === item.id,
+                onToggle: (id) => setExpanded(expanded === id ? '' : id),
+                onOpenSource,
+                runAction,
+              })),
+              h(Pager, {
+                t,
+                shown: visible.length,
+                total: shown.length,
+                onMore: () => setLimit((n) => Math.min(n + 50, shown.length)),
+                onAll: () => setLimit(shown.length),
+              }),
+            ),
         dataset.rows === 0
           ? h('div', { style: { padding: '0 14px 18px', ...mutedSmall, lineHeight: 1.7 } }, t('datasetEmpty'))
           : null,
@@ -1622,6 +1646,9 @@ window.__ModuleLoader__.load({
 
     function SearchView({ t, data, query, setQuery, expanded, setExpanded, sessionId, onOpenSource }) {
       const model = searchModel(data.panel, data.recall, query)
+      const [limit, setLimit] = useState(50)
+      useEffect(() => { setLimit(50) }, [query])
+      const visible = model.items.slice(0, limit)
       const countLine = t('searchCount').replace('{n}', String(model.items.length))
       return h('div', null,
         h('div', { style: { padding: '8px 14px 6px' } },
@@ -1648,15 +1675,24 @@ window.__ModuleLoader__.load({
         ),
         model.items.length === 0
           ? h('div', { style: { padding: '18px 14px', ...mutedSmall, lineHeight: 1.7 } }, t('searchEmpty'))
-          : model.items.map((item) => h(ItemCard, {
-            key: item.id,
-            item,
-            sessionId,
-            expanded: expanded === item.id,
-            onToggle: (id) => setExpanded(expanded === id ? '' : id),
-            onOpenSource,
-            t,
-          })),
+          : h('div', null,
+            ...visible.map((item) => h(ItemCard, {
+              key: item.id,
+              item,
+              sessionId,
+              expanded: expanded === item.id,
+              onToggle: (id) => setExpanded(expanded === id ? '' : id),
+              onOpenSource,
+              t,
+            })),
+            h(Pager, {
+              t,
+              shown: visible.length,
+              total: model.items.length,
+              onMore: () => setLimit((n) => Math.min(n + 50, model.items.length)),
+              onAll: () => setLimit(model.items.length),
+            }),
+          ),
       )
     }
 

@@ -3,6 +3,13 @@
 本文件格式遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，
 版本号遵循 [Semantic Versioning](https://semver.org/lang/zh-CN/)。
 
+## [0.4.1] - 2026-12-01
+
+### Fixed
+
+- 面板不再在 Host 侧截断：`items` / `recent` 返回全量；检索和训练集列表每页 50 条，尾部提供「加载更多」与「全部」按钮
+- 空检索结果不再只显示最近 20 条，改为全量列表
+
 ## [0.4.0] - 2026-12-01
 
 ### Changed
