@@ -99,10 +99,10 @@ export const suites = {
       // Seed one high-confidence user fact so the profile has content.
       api.db.tx(() => {
         api.db.run(
-          `INSERT INTO fact(id, subject, predicate, object, polarity, confidence, source_kind, source_ref, valid_from, recorded_at, status, hash, seg)
-           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+          `INSERT INTO fact(id, subject, predicate, object, polarity, confidence, source_kind, source_ref, valid_from, recorded_at, status, hash, seg, quality)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
           'f_style_1', '风格', 'prefers', '中文回答，不要 emoji', 1, 0.95, 'user_assert', 's:sess_flywheel_test:3',
-          Date.now(), Date.now(), 'active', 'h_style', '风格 prefers 中文回答 不要 emoji',
+          Date.now(), Date.now(), 'active', 'h_style', '风格 prefers 中文回答 不要 emoji', 'A',
         )
       })
       const first = await ctx.fire('agent/pre-step', { agent: { session: 'sess_flywheel_test' }, step: 1, turn: 1 })
@@ -138,10 +138,10 @@ export const suites = {
       const api = apply(ctx, { root: join(dir, 'data') })
       api.db.tx(() => {
         api.db.run(
-          `INSERT INTO fact(id, subject, predicate, object, polarity, confidence, source_kind, source_ref, origin, valid_from, recorded_at, status, hash, seg)
-           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+          `INSERT INTO fact(id, subject, predicate, object, polarity, confidence, source_kind, source_ref, origin, valid_from, recorded_at, status, hash, seg, quality)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
           'f_style_off', '风格', 'prefers', '中文回答，不要 emoji', 1, 0.95, 'user_assert', 's:sess_flywheel_test:3', 'observed',
-          Date.now(), Date.now(), 'active', 'h_style_off', '风格 prefers 中文回答 不要 emoji',
+          Date.now(), Date.now(), 'active', 'h_style_off', '风格 prefers 中文回答 不要 emoji', 'A',
         )
       })
       const step = await ctx.fire('agent/pre-step', { agent: { session: 'sess_flywheel_test' }, step: 1, turn: 1 })

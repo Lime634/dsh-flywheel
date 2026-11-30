@@ -66,8 +66,8 @@ function seedFact(db, spec) {
   seedRefs(db, sessionId, seq, validFrom)
   db.run(
     `INSERT INTO fact(id, subject, predicate, object, polarity, confidence, source_kind, source_ref, seg, domain,
-                      trust, quarantine, use_count, valid_from, valid_to, recorded_at, status, hash)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+                      trust, quarantine, use_count, valid_from, valid_to, recorded_at, status, hash, quality, origin)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
     id,
     spec.subject,
     spec.predicate,
@@ -86,6 +86,8 @@ function seedFact(db, spec) {
     validFrom,
     spec.status ?? 'active',
     spec.hash ?? `h_${id}`,
+    spec.quality ?? 'C',
+    spec.origin ?? 'observed',
   )
   indexFact(db, { id, subject: spec.subject, predicate: spec.predicate, object: spec.object, seg })
   for (const entity of spec.entities ?? []) {
@@ -639,7 +641,7 @@ function profileDb(t) {
   const { db } = t.db('t46')
   // Distinct valid_from per fact: invariant 1 allows only one active version per
   // (subject, predicate, valid_from), and this fixture is also used to check it.
-  const seedProfile = (spec, daysAgo) => seedFact(db, { ...spec, daysAgo })
+  const seedProfile = (spec, daysAgo) => seedFact(db, { quality: 'A', ...spec, daysAgo })
   seedProfile({ id: 'p1', subject: 'user', predicate: 'identity', object: '角色: 后端工程师', confidence: 0.9, domain: 'profile' }, 1)
   seedProfile({ id: 'p2', subject: 'user', predicate: 'language', object: '回答用中文', confidence: 0.9, domain: 'profile' }, 2)
   seedProfile({ id: 'p3', subject: 'user', predicate: 'stack', object: '使用 pnpm 和 node 22', confidence: 0.85, sourceKind: 'tool_output', domain: 'profile' }, 3)

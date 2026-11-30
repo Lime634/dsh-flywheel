@@ -64,7 +64,10 @@ function isEmpty(value) {
 }
 
 function classify(fact) {
-  const haystack = `${fact.subject} ${fact.predicate} ${fact.object}`
+  // Predicates are generic verbs (`is`, `uses`, `note`); matching them would
+  // drag unrelated rows into the stack/goals slots. Slot intent lives in the
+  // subject and object text.
+  const haystack = `${fact.subject} ${fact.object}`
   for (const rule of SLOT_RULES) {
     if (rule.re.test(haystack)) return rule.slot
   }
@@ -75,8 +78,15 @@ function renderLine(fact) {
   const subject = String(fact.subject ?? '').trim()
   const predicate = String(fact.predicate ?? '').trim()
   const object = String(fact.object ?? '').trim()
-  const body = USER_SUBJECT.test(subject) ? `${predicate}: ${object}` : `${subject} ${predicate}: ${object}`
-  return body.replace(/\s+/g, ' ').trim()
+  // Notes are already full sentences with a slot label; rendering their
+  // `notes:<hash> note:` prefix would spend the slot budget on provenance.
+  const isNote = fact.source_kind === 'note' || /^notes:/.test(subject)
+  const body = isNote
+    ? object
+    : USER_SUBJECT.test(subject)
+      ? `${predicate}: ${object}`
+      : `${subject} ${predicate}: ${object}`
+  return body.replace(/^(约束|风格|技术栈|身份|目标)[:：]\s*/, '').replace(/\s+/g, ' ').trim()
 }
 
 function recency(validFrom, now) {
@@ -115,12 +125,13 @@ export function compile(db, opts = {}) {
   let facts = []
   try {
     facts = db.all(
-      `SELECT id, subject, predicate, object, confidence, source_kind, valid_from, valid_to, status, quarantine
+      `SELECT id, subject, predicate, object, confidence, source_kind, origin, quality, valid_from, valid_to, status, quarantine
          FROM fact
         WHERE status = 'active'
           AND (valid_to IS NULL OR valid_to > ?)
-          AND confidence >= 0.7
-          AND source_kind IN ('user_assert', 'tool_output')
+          AND confidence >= 0.8
+          AND source_kind IN ('user_assert', 'tool_output', 'note')
+          AND quality IN ('A', 'B')
           AND quarantine = 0
         ORDER BY valid_from DESC, id ASC
         LIMIT ?`,
@@ -131,11 +142,18 @@ export function compile(db, opts = {}) {
     facts = []
   }
 
+  // Table rows, code fragments and one-word residues are extraction artifacts,
+  // not profile statements. Keep the filter here (not only in SQL) so the same
+  // guard applies to facts seeded by tests and by future extractors.
+  const ARTIFACT = /[|]{1}|object\s*:|depends_on\s*:|\buses\s*:|^[\s*\-`#>]+|[{}<>()\uFF08\uFF09]|\*\*/
   const perSlot = new Map(PROFILE_SLOTS.map((entry) => [entry.slot, []]))
   const used = new Set()
   for (const fact of facts) {
     if (isEmpty(fact.subject) || isEmpty(fact.predicate) || isEmpty(fact.object)) continue
     if (HEDGE.test(`${fact.predicate} ${fact.object}`)) continue
+    const object = String(fact.object).trim()
+    if (object.length < 4 || object.length > 200) continue
+    if (ARTIFACT.test(object)) continue
     const slot = classify(fact)
     const line = renderLine(fact)
     if (line.length === 0) continue

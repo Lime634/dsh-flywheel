@@ -3,6 +3,14 @@
 本文件格式遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，
 版本号遵循 [Semantic Versioning](https://semver.org/lang/zh-CN/)。
 
+## [0.3.2] - 2026-12-01
+
+### Changed
+
+- 画像编译加质量门槛：只收 quality A/B、confidence ≥ 0.8，`source_kind` 增加 `note`（A 档手写笔记可进画像）
+- 画像拒绝表格/代码碎片（`|`、`object:`、`depends_on:`、`uses:`、括号、`**`、超长/过短对象），槽位分类只看 subject + object
+- 笔记渲染去掉 `notes:<hash> note:` 前缀和「约束：/风格：」标签，节省槽位 token
+
 ## [0.3.1] - 2026-12-01
 
 ### Changed

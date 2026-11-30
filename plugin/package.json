@@ -1,6 +1,6 @@
 {
   "name": "dsh-flywheel",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "private": false,
   "description": "Local memory flywheel for DeepSeek Harness: zero-model-call capture and recall over a single SQLite file, hard injection budgets, auditable export.",
   "license": "MIT",
