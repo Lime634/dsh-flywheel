@@ -1,0 +1,38 @@
+# Changelog
+
+本文件格式遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，
+版本号遵循 [Semantic Versioning](https://semver.org/lang/zh-CN/)。
+
+## [0.3.0] - 2026-12-01
+
+### Added
+
+- 数据质量三态：`A` 笔记 / `B` 段落进 Brief + Dataset，`C` 索引与 `D` 垃圾只进 Reference（可检索、默认不导出）
+- `scripts/import-notes.mjs`：把 `notes.md` 的 `- [日期] 句子` 导入为 `authored/A`
+- 面板：质量摘要、A/B/C/D 过滤、`quality`/`role` 徽章、Brief 的 A/B 计数与 C 计数
+- `CHANGELOG.md`、`CONTRIBUTING.md`、`docs/README.md` 文档索引
+
+### Changed
+
+- Brief 只取 `authored + A/B`，标题类 `C` 不再进入交接包
+- 导出管线加入 near-dup、PII、role gate、配额与 eval 13-gram 防污染
+- 根目录文档收进 `docs/`，仓库根只留 README / LICENSE / 贡献与变更记录
+
+### Fixed
+
+- `migrate-quality` 不再把显式 `A/B` 降级；503 条 dsh-stack 索引统一 `C/reference`
+- 面板「可导出质量」只统计 A/B 可导出行，避免与「低质 C+D」计数互相矛盾
+
+## [0.2.0] - 2026-11-29
+
+### Added
+
+- Brief（交接包）与 Dataset（训练集）两种输出分离
+- 面板 7 视图：概览 / 交接包 / 训练集 / 画像 / 检索 / 最近召回 / 设置
+- `train/export.mjs` 八段式导出管线与 datasheet
+
+## [0.1.0] - 2026-11-24
+
+### Added
+
+- 初始插件：采集、双时态事实、FTS 召回、硬预算注入、`/flywheel` 命令、doctor
