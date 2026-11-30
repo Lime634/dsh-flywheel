@@ -1,6 +1,6 @@
 # Flywheel 使用手册（可交互）
 
-> 适用版本：插件 0.2.0 / schema v4（T9 完成后的状态）。本手册按“照着敲、照着点”的顺序写，每一步都写了**你应看到什么**。全程默认零在线模型调用；只有 `/flywheel note` 会花 1 次模型调用（可关）。
+> 适用版本：插件 0.3.0 / schema v5（T10 完成后的状态）。本手册按“照着敲、照着点”的顺序写，每一步都写了**你应看到什么**。全程默认零在线模型调用；只有 `/flywheel note` 会花 1 次模型调用（可关）。
 
 ---
 
@@ -11,17 +11,18 @@ Flywheel 是 DSH 的本地记忆插件：把会话、文档、手工笔记沉淀
 | | **Brief（交接包）** | **Dataset（训练集）** |
 |---|---|---|
 | 给谁 | 人和**任何** LLM（换模型也能用） | 训练管道（未来本地微调） |
-| 内容 | 名片、操作手册、禁项、项目状态、来源与日期 | 会话轨迹、偏好对、弃答集，逐行带 `origin` 标签 |
+| 内容 | 名片、操作手册、禁项、项目状态、来源与日期（只收 quality A/B + authored） | 会话轨迹、偏好对、弃答集，逐行带 `origin`/`quality`/`role` |
 | 形态 | Markdown，≤2000 token | JSONL + datasheet |
 | 入口 | `/flywheel brief` / 面板「交接包」 | `node train/export.mjs` / 面板「训练集」 |
 
-一句话：**Brief 是“上任交接”，Dataset 是“行为记录”；同一个库，两条投影，不混用。**
+一句话：**Brief 是“上任交接”，Dataset 是“行为记录”，Reference 是“可检索的原文”；同一个库，三条投影，不混用。**
 
 关键默认值：
 
 - 每轮注入 **0 token**（常驻画像默认关，需要时再开）；
 - 采集、召回、Brief、导出都**不联网、不调用模型**；
-- 所有数据在 `~/.dsh/.dsh-flywheel/flywheel.db`，删除会话会级联删除相关记忆。
+- 所有数据在 `~/.dsh/.dsh-flywheel/flywheel.db`，删除会话会级联删除相关记忆；
+- 质量档是**确定性规则**（A 笔记 / B 段落 / C 索引标题 / D 垃圾）：Brief 只取 A/B，Dataset 默认只导出 A/B，C/D 留在 Reference 仍可检索，不删除。
 
 ---
 
@@ -146,7 +147,15 @@ cd dsh-workspace/flywheel
 node train/export.mjs --db ~/.dsh/.dsh-flywheel/flywheel.db --out ./dataset
 ```
 
-产物：`train.jsonl`、`dev.jsonl`、`datasheet.md`、`manifest.json`。看 `manifest.json` 的 `rows.by_origin`（authored/observed 分开），datasheet §2.4 写明两者用途。可按来源过滤：`--origin authored|observed|both`。
+产物：`train.jsonl`、`dev.jsonl`、`datasheet.md`、`manifest.json`。默认只导出 **quality A/B + role user/tool**；看 `manifest.json` 的 `rows.by_quality` / `by_role` / `by_origin` / `avg_len` / `heading_ratio` 与 `dropped_by_reason`，datasheet §2.4–2.5 写明三态与配额。常用开关：
+
+```bash
+node train/export.mjs --db ~/.dsh/.dsh-flywheel/flywheel.db --out ./dataset --dry-run   # 先看统计不落盘
+node train/export.mjs ... --origin authored|observed|both      # 按来源收窄（默认 both）
+node train/export.mjs ... --include-reference                  # 显式收 C（索引标题）
+node train/export.mjs ... --include-assistant                  # 显式收 assistant（默认防递归退化）
+node train/export.mjs ... --authored-ratio 0.5 --domain-ratio 0.3
+```
 
 ### D. 让文档也进 Brief
 
@@ -154,7 +163,8 @@ node train/export.mjs --db ~/.dsh/.dsh-flywheel/flywheel.db --out ./dataset
 
    ```yaml
    sources:
-     - { name: dsh, path: /path/to/docs, match: headings }
+     - { name: dsh, path: /path/to/docs }   # 默认提正文段落（quality=B），标题不再当知识
+     # 旧行为可显式写：kind: headings（索引标题，C 档）或 kind: entries
    ```
 
 2. 重启后：
@@ -164,6 +174,13 @@ node train/export.mjs --db ~/.dsh/.dsh-flywheel/flywheel.db --out ./dataset
    /flywheel curate
    /flywheel brief
    ```
+
+### D2. 质量三态与迁移（T10）
+
+- **真实笔记**：`node scripts/import-notes.mjs --notes dsh-workspace/.dsh-stack/notes.md --to ~/.dsh/.dsh-flywheel/flywheel.db --dry-run` 先看 4 条；去掉 `--dry-run` 后写入 `quality=A / origin=authored / role=user`，按内容幂等。
+- **503 条迁移索引**：schema v5 自动把 `subject=stack:*` / `import-stack.md` 的行降为 `C/reference`，**不删除**；`node scripts/migrate-quality.mjs --db <db> --json` 可重跑审计（`stack_rows=503`、`stack_non_c=0` 即通过）。
+- **Brief 验证**：`/flywheel brief` 或编译 API，应看到 `quality A/B`、标题 0 条、禁项在最前、token ≤2000。
+- **面板**：Dataset 视图新增 A/B/C/D 计数、平均长度、标题占比、`low_quality_count`，以及 All/A/B/C/D 质量过滤；`rows` 是 **eligible** 数，不等于导出行数（去重/隐私/配额在导出时发生）。
 
 ### E. 删除与备份
 
@@ -197,7 +214,7 @@ node train/export.mjs --db ~/.dsh/.dsh-flywheel/flywheel.db --out ./dataset
 | `/flywheel` 未知命令 | 插件未加载 / 服务未重启 | `systemctl --user restart dsh-web.service`，刷新页面 |
 | 面板动作报 `cannot get property "remote.commands" without inject` | 旧 client 少了注入槽（T9 验收已修） | 刷新页面；仍报则确认 `plugin/client.js` inject 含 `remote.commands` |
 | 忘记后面板找不到「恢复」 | 已知限制 F2：retracted 条目被 active 的前 30 条挤掉 | 用 `/flywheel restore <id>`（id 见 `panel.json` 或命令回执） |
-| 面板「训练集」显示 observed 0 / 100% authored | 已知限制 F1：面板只统计事实，不含会话话语 | 以 `node train/export.mjs` 的 `manifest.json` 为准 |
+| 面板「训练集」数字大于导出行数 | 面板计的是 eligible A/B（含话语/小结），导出行还经过去重/PII/配额 | 看面板 `dataset.quality_note`；以 `manifest.json` 为准 |
 | `doctor` 报 EROFS / 只读 | 沙箱对 `~/.dsh` 只读 | 在正常终端跑，或 `--root=<工作区路径>` |
 | 数据库 locked | 并发写入 | 等 1 秒重试（已设 busy_timeout 5s） |
 | 常驻注入想开 | 默认关 | `/flywheel set recall.resident.enabled true` |
@@ -207,7 +224,7 @@ node train/export.mjs --db ~/.dsh/.dsh-flywheel/flywheel.db --out ./dataset
 
 ## 8. 已知限制（截至 T9 验收）
 
-- **F1**：面板「训练集」的 observed 只数事实，不数会话话语；导出（`train/export.mjs`）才包含 observed 话语。两边数字会不一致，以导出 manifest 为准。
+- **F1（T10 已缓解）**：面板「训练集」现在按 eligible A/B + role user/tool 统计 utterances/episodes，但**仍不等于导出行数**（去重、PII、配额在导出时发生）；以导出 `manifest.json` 为准。
 - **F2**：忘记后的条目在 503 条规模下会掉出面板前 30 条，面板没有「恢复」入口；命令 `/flywheel restore <id>` 正常。
 - 面板数据是快照，命令驱动；重启后先 `/flywheel panel`。
 - 文档索引需手动配 `sources`，默认不索引任何文档。
@@ -229,16 +246,16 @@ node train/export.mjs --db ~/.dsh/.dsh-flywheel/flywheel.db --out ./dataset
 - [ ] 9. 手动把 `panel.json` 的 `db.paused` 改 true 并刷新 → 概览出现暂停横幅；改回 false 后消失。
 - [ ] 10. 设置底部「打开 docs/privacy.md」→ 打开右侧资源页，无死链。
 - [ ] 11. 输入 `/flywheel brief` → 切「交接包」：hash、token（≤2000）、5 节、每行来源+日期；空态提示。
-- [ ] 12. 切「训练集」→ 显示 rows、authored/observed、占比、train/val；条目有 origin 徽章。
+- [ ] 12. 切「训练集」→ 显示 eligible rows、A/B/C/D 计数、平均长度、标题占比、low_quality_count、quality 过滤；条目有 quality/role 徽章。
 - [ ] 13. 条目点「忘记」→ 出现「确认忘记？」→ 再点执行 → 状态变 retracted；点「恢复」→ 确认后回 active。
 - [ ] 14. 条目点「编辑」→ textarea 预填 → 改文本 →「保存」→「确认保存？」→ 执行后列表显示新文本。
 
-> 当前第 12、13 项会受 F1/F2 影响；其余项应全部通过（T9 验收实测：1/2/4/5/6/7/8/10/11/13-forget/14-编辑面板 通过）。
+> 第 12 项由 T10.7 扩展；第 13 项仍受 F2 影响。其余项应全部通过（T9 验收实测：1/2/4/5/6/7/8/10/11/13-forget/14-编辑面板 通过）。
 
 ---
 
 ## 10. 版本与证据
 
-- 插件 0.2.0，schema v4（`origin` 字段），测试 **347/347**。
+- 插件 0.3.0，schema v5（`quality`/`usage`/`role` 三态），测试 **391/391**。
 - 迁移：stack 的 503 条已导入（`authored`）；`/team`、`/slop`、`/relay` 归档在 `dsh-workspace/recycle-bin/dsh-stack-2026-12-01/`。
 - 相关文档：`ARCHITECTURE.md` §1.5（两种输出）、`docs/panel-data.md`（面板契约）、`docs/MIGRATION.md`（迁移）、`eval/MANUAL.md`（14 项验收原文）。
