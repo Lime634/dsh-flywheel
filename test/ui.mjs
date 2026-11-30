@@ -527,8 +527,8 @@ async function checkBundle(t) {
   t.eq(api.RECALL_PATH, '.dsh-flywheel/last-recall.json', 'recall path constant')
   t.eq(api.SETTINGS_PATH, '.dsh-flywheel/settings.json', 'settings path constant')
   t.eq(JSON.stringify(api.VIEWS), JSON.stringify([
-    'overview', 'brief', 'dataset', 'profile', 'search', 'recall', 'settings',
-  ]), 'seven views (brief + dataset added by T9.4)')
+    'search', 'dataset', 'settings',
+  ]), 'three views: search+recall, dataset, settings')
 
   const zhKeys = Object.keys(api.I18N.zh).sort()
   const enKeys = Object.keys(api.I18N.en).sort()

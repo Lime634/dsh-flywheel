@@ -3,6 +3,15 @@
 本文件格式遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，
 版本号遵循 [Semantic Versioning](https://semver.org/lang/zh-CN/)。
 
+## [0.4.0] - 2026-12-01
+
+### Changed
+
+- 面板收敛为三个 tab：**检索与召回**（最前，合并最近召回）、**训练集**、**设置**；移除概览、画像、交接包三个 prompt-engineering 视图
+- 概览的库规模统计并入训练集顶部；最近召回不再单独占 tab
+- 画像不再作为面板功能；常驻注入默认关闭，画像种子事实清空
+- 训练集质量门槛：短句（<40 字）不再评为 A/B，只留作 Reference，不进入训练集
+
 ## [0.3.3] - 2026-12-01
 
 ### Fixed

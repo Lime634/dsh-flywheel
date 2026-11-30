@@ -212,7 +212,9 @@ export function classifyQuality(text, meta = {}) {
     tier = sourceKind === 'note' ? 'A' : 'B'
     reason = sourceKind === 'note' ? 'complete_note' : 'complete_paragraph'
   } else if (length >= 16 && sentence) {
-    tier = 'B'
+    // A short sentence is a summary fragment, not a dataset row: keep it
+    // searchable as Reference but never grade it A/B.
+    tier = 'C'
     reason = 'short_sentence'
   } else if (length < 16) {
     tier = 'C'

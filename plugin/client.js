@@ -67,12 +67,8 @@ window.__ModuleLoader__.load({
     const NS = 'dshFlywheel'
     const FRESH_MS = 10000
     const VIEWS = Object.freeze([
-      'overview',
-      'brief',
-      'dataset',
-      'profile',
       'search',
-      'recall',
+      'dataset',
       'settings',
     ])
 
@@ -117,7 +113,7 @@ window.__ModuleLoader__.load({
       slotBudget: '预算',
       viewOverview: '概览',
       viewProfile: '画像',
-      viewSearch: '检索',
+      viewSearch: '检索与召回',
       viewRecall: '最近召回',
       viewSettings: '设置',
       viewBrief: '交接包',
@@ -1427,7 +1423,16 @@ window.__ModuleLoader__.load({
         [t('qualityLowCount'), String(dataset.low_quality_count)],
         [t('generatedAt'), dataset.generated_at.length > 0 ? dataset.generated_at : '—'],
       ]
+      const overviewRows = [
+        [t('dbSize'), formatBytes(data.panel.db.size_bytes)],
+        [t('facts'), String(data.panel.db.facts)],
+        [t('utterances'), String(data.panel.db.utterances)],
+        [t('generatedAt'), data.panel.generated_at.length > 0 ? data.panel.generated_at : '—'],
+      ]
       return h('div', null,
+        h('div', { style: sectionStyle },
+          ...overviewRows.map(([label, value]) => field(label, value)),
+        ),
         h('div', { style: sectionStyle },
           ...summaryRows.map(([label, value]) => field(label, value)),
           h('div', {
@@ -1683,7 +1688,6 @@ window.__ModuleLoader__.load({
 
     function SettingsView({ t, data, save, busyKey, onToggle, onPrivacy }) {
       const rows = [
-        ['resident', t('settingResident'), t('settingResidentHint')],
         ['tool', t('settingTool'), t('settingToolHint')],
         ['trigger', t('settingTrigger'), t('settingTriggerHint')],
       ]
@@ -1749,7 +1753,7 @@ window.__ModuleLoader__.load({
       const { tab } = useTabInfo()
       const params = tab.navigation.params ?? {}
       const [query, setQuery] = useState(typeof params.q === 'string' ? params.q : '')
-      const [view, setView] = useState(typeof params.q === 'string' && params.q.length > 0 ? 'search' : 'overview')
+      const [view, setView] = useState('search')
       const [expanded, setExpanded] = useState('')
       const [state, setState] = useState({
         status: 'loading',
@@ -1852,22 +1856,16 @@ window.__ModuleLoader__.load({
       }, [load, tab.signal])
 
       const views = useMemo(() => ([
-        ['overview', t('viewOverview')],
-        ['brief', t('viewBrief')],
-        ['dataset', t('viewDataset')],
-        ['profile', t('viewProfile')],
         ['search', t('viewSearch')],
-        ['recall', t('viewRecall')],
+        ['dataset', t('viewDataset')],
         ['settings', t('viewSettings')],
       ]), [t])
 
       const data = state.data
-      const listView = view === 'search' || view === 'recall' || view === 'dataset'
+      const listView = view === 'search' || view === 'dataset'
       const count = view === 'search'
         ? searchModel(data.panel, data.recall, query).items.length
-        : view === 'dataset'
-          ? filterByQuality(data.panel.items, state.qualityFilter).length
-          : data.recall.hits.length
+        : filterByQuality(data.panel.items, state.qualityFilter).length
 
       return h('div', { style: panelStyle },
         h('div', { style: headerStyle },
@@ -1897,29 +1895,25 @@ window.__ModuleLoader__.load({
               `${t('failed')}: ${state.error}`)
             : state.status === 'loading' && data.missing.panel
               ? h('div', { style: { padding: '18px 14px', ...mutedSmall } }, t('loading'))
-              : view === 'overview'
-                ? h(OverviewView, { t, data })
-                : view === 'brief'
-                  ? h(BriefView, { t, data })
-                  : view === 'dataset'
-                    ? h(DatasetView, {
-                      t,
-                      data,
-                      runAction: runItemAction,
-                      expanded,
-                      setExpanded,
-                      sessionId,
-                      onOpenSource,
-                      qualityFilter: state.qualityFilter,
-                      setQualityFilter,
-                    })
-                    : view === 'profile'
-                      ? h(ProfileView, { t, data })
-                      : view === 'search'
-                        ? h(SearchView, { t, data, query, setQuery, expanded, setExpanded, sessionId, onOpenSource })
-                        : view === 'recall'
-                          ? h(RecallView, { t, data, expanded, setExpanded, sessionId, onOpenSource })
-                          : h(SettingsView, { t, data, save, busyKey, onToggle, onPrivacy }),
+              : view === 'dataset'
+                ? h(DatasetView, {
+                  t,
+                  data,
+                  runAction: runItemAction,
+                  expanded,
+                  setExpanded,
+                  sessionId,
+                  onOpenSource,
+                  qualityFilter: state.qualityFilter,
+                  setQualityFilter,
+                })
+                : view === 'search'
+                  ? h('div', null,
+                    h('div', { style: { padding: '10px 14px 0', fontWeight: 600, fontSize: 13 } }, t('viewRecall')),
+                    h(RecallView, { t, data, expanded, setExpanded, sessionId, onOpenSource }),
+                    h('div', { style: { margin: '12px 14px 0', borderTop: '1px solid var(--dsw-alias-border-l3)' } }),
+                    h(SearchView, { t, data, query, setQuery, expanded, setExpanded, sessionId, onOpenSource }))
+                  : h(SettingsView, { t, data, save, busyKey, onToggle, onPrivacy }),
         ),
         h('div', {
           style: {
