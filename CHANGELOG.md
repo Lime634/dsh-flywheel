@@ -3,6 +3,12 @@
 本文件格式遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，
 版本号遵循 [Semantic Versioning](https://semver.org/lang/zh-CN/)。
 
+## [0.3.3] - 2026-12-01
+
+### Fixed
+
+- `/flywheel curate` 完成后自动重写 `panel.json`；右栏画像/交接包/训练集不再停留在策展前的旧快照
+
 ## [0.3.2] - 2026-12-01
 
 ### Changed

@@ -588,6 +588,9 @@ export function apply(ctx, config = {}) {
         synced = { added: 0, kept: 0, retracted: 0, missing: [`error:${error?.message ?? error}`] }
       }
       const report = runCuration(db, { maxJobs: 2000, now: Date.now() })
+      // Curation changes profile slots and the dataset ledger; without this the
+      // right panel would keep showing the pre-curation snapshot.
+      refreshPanel(cwdOf(invocation?.agent))
       return reply('success', `sources ${JSON.stringify({ added: synced.added, kept: synced.kept, retracted: synced.retracted, missing: synced.missing })}\ncuration ${JSON.stringify(report)}`)
     },
     eval() {
